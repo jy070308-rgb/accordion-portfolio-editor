@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>风琴文件袋 · 作品集编辑器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M2 11q0-4 4-4h12l5 5h17q4 0 4 4v14q0 3-4 3H6q-4 0-4-4Z' fill='%23ffc735'/%3E%3Cpath d='M7 17h32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='23' cy='24' r='3.5' fill='%23232323'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{--border:#e5e6ea;--soft:#f5f6f8;--sub:#747781;--ink:#1c1e23;--tone:#ffce36;--accent:#3468c9;--wash:#fffae8}
+body,html{margin:0;height:100%;overflow:hidden;font:14px/1.5 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink);background:white;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:520;font-size:13px;padding:7px 10px;border-radius:8px;transition:background .14s,color .14s;white-space:nowrap}
+button:hover{background:#f0f1f4}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.32;cursor:default}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+.ic{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[hidden]{display:none!important}
+#top{flex:none;display:flex;align-items:center;gap:3px;padding:0 20px;height:68px;border-bottom:1px solid var(--border)}
+.brand,.tools,.sidehead,.search,.device,#bar,#tip,#trail,#panelTitle,#tabs,.row,.dialoghead,.inline,.end,.thumb,.tally,.eyebrow,.minihead{display:flex;align-items:center}
+.brand{gap:11px;width:212px}
+.brand b{display:block;font-size:16px;letter-spacing:-.03em;font-weight:650}
+.brand span{font:10px/1.1 'Menlo',monospace;letter-spacing:1.7px;color:var(--sub);display:block;margin-top:3px}
+.tools{gap:10px;margin-left:auto}
+.tools button{padding:9px 15px}
+.border{background:white;border:1px solid #dcdfe5}
+.primary{background:#191b20;color:white}
+.primary:hover{background:#323642}
+.primary .ic{color:#ffdc61}
+.tools #how{color:#636670}
+#status{margin-left:12px;color:var(--sub);font-size:12px;white-space:nowrap}
+#status.changed{color:#9d6408}
+#redo .ic{transform:scaleX(-1)}
+#workspace{display:grid;grid-template-columns:clamp(211px,17.3vw,278px) minmax(0,1fr) clamp(330px,26vw,440px);min-height:0;flex:1}
+aside,main{min-height:0;min-width:0;display:flex;flex-direction:column}
+#side{border-right:1px solid var(--border)}
+.sidehead{justify-content:space-between;padding:18px 16px 12px 20px}
+.sidehead strong{font-size:15px;font-weight:620}
+.square{background:var(--soft);padding:6px;border-radius:8px}
+.search{flex:none;background:var(--soft);border-radius:8px;padding:0 10px;gap:7px;color:var(--sub);margin:0 14px 12px}
+.search input{background:none;outline:none;border:none;width:100%;height:35px;font-size:13px;color:var(--ink)}
+.search:focus-within{box-shadow:0 0 0 1px #9299a7}
+#outline,#inspector,#dialogBody{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#d8dae0 transparent;overscroll-behavior:contain}
+#outline{padding:0 10px 18px;flex:1}
+#outline hr{border:none;border-top:1px solid var(--border);margin:10px}
+.navitem{height:40px;position:relative;display:flex;align-items:center;border-radius:9px;gap:0;margin:2px 0;padding:0 5px 0 10px}
+.navitem:hover{background:#f6f7fa}
+.navitem.active{background:var(--wash);box-shadow:inset 0 0 0 1px #16171c0b}
+.navitem button{height:100%;padding:0;justify-content:flex-start;gap:10px}
+.navitem button:hover{background:none}
+.navitem button:first-child{flex:1}
+.navitem b{font-size:14px;font-weight:580;letter-spacing:.01em}
+.navitem .tag{width:14px;height:14px;display:block;border-radius:4px;background:var(--tone);box-shadow:inset 0 0 0 1px #00000008;flex:none}
+.navitem .num{margin-left:auto;font-size:11px;color:#777a84;font-variant-numeric:tabular-nums}
+.navitem .fold{padding:0 4px;color:#757882}
+.fold .ic{width:14px}
+.fold.down .ic{transform:rotate(90deg)}
+.navitem.small{padding-left:20px;height:41px}
+.small button span{font-weight:450;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navitem.active button span{font-weight:650}
+.small img,.blank{border-radius:5px;object-fit:cover;width:29px;height:29px;flex:none;background:#f0f1f3}
+.blank{display:grid;place-items:center;font-size:11px}
+#outline .new{padding:8px 20px;font-size:12px;color:#575d6a}
+.tally{height:46px;border-top:1px solid var(--border);font-size:12px;color:var(--sub);justify-content:space-evenly;flex:none}
+main{background:#eef0f4}
+#bar{height:57px;flex:none;padding:0 16px;gap:12px;background:#f9fafb;border-bottom:1px solid #e4e6eb}
+#trail{flex:1;min-width:0;color:#484b52;gap:7px;font-size:13px}
+#trail span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:580}
+#trail .ic{width:13px;color:#858991}
+.device{border-radius:9px;background:#e9ebef;padding:3px}
+.device button{padding:6px 10px;color:#686d78;border-radius:7px}
+.device button.active{color:#1c2029;background:white;box-shadow:0 1px 4px #12192616}
+.device .ic{width:16px;height:16px}
+#stage{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(#cbd0d971 .82px, transparent 1px) 0 0/16px 16px,#eef0f4}
+#mount{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:15px;overflow:hidden;box-shadow:0 13px 34px #30384712,0 1px 3px #25263315,0 0 0 1px #3339500e;background:white}
+#folio{display:block;transform-origin:left top;border:none;position:absolute;left:0;top:0;background:white}
+#tip{height:48px;gap:9px;flex:none;font-size:12px;background:#f9fafb;border-top:1px solid var(--border);padding:0 16px}
+#tip b{font-weight:550;white-space:nowrap}
+#dot{width:7px;height:7px;background:#4aae79;border-radius:100%;flex:none}
+#hint{color:#646874;font-size:12px}
+#back{margin-left:auto;font-size:12px;padding:6px 0}
+#back .ic{width:15px}
+#panel{border-left:1px solid var(--border)}
+#panelTitle{height:57px;flex:none;padding:0 19px;gap:9px;font-weight:650;font-size:15px}
+#panelTitle .ic{width:17px}
+#panelTitle span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#panelTitle .scope{margin-left:auto;color:#757985;font:11px Menlo,monospace;flex:none}
+#tabs{padding:0 16px;gap:15px;border-bottom:1px solid var(--border);flex:none}
+#tabs button{font-size:13px;padding:5px 1px 11px;border-radius:0;color:var(--sub);border-bottom:2px solid transparent}
+#tabs button.active{font-weight:650;color:#1c1e23;border-color:#1e2024}
+#tabs button:hover{color:#12161c;background:transparent}
+#inspector{flex:1;padding:18px 20px 32px}
+.field{display:block;margin-bottom:14px;min-width:0}
+.field>span,.label{display:flex;align-items:center;gap:5px;color:#4e515b;font-size:12px;font-weight:550;margin-bottom:6px}
+.field input:not([type=range]),.field textarea,.field select,.inputbox{width:100%;background:white;border:1px solid #dfe1e6;border-radius:8px;font-size:13.5px;line-height:1.65;display:block;padding:8px 10px;outline:none}
+.field textarea{resize:vertical;min-height:65px}
+.field input:not([type=range]):focus,.field textarea:focus,.field select:focus{border-color:#778bb3;box-shadow:0 0 0 3px #6183cf16}
+.field input[type=range]{width:100%;margin:6px 0;accent-color:#363a44;display:block}
+.field input[type=color]{height:37px;padding:3px!important;cursor:pointer}
+.field input::placeholder,.field textarea::placeholder{color:#a7aab0}
+.field select{height:40px;padding-right:4px}
+.field small,.muted,.note{font-size:12px;color:#797e89;line-height:1.65}
+.muted{display:block;margin:2px 0 14px}
+.note{background:#f5f6f8;padding:11px 12px;color:#555c69;border-radius:9px;margin:0 0 17px;line-height:1.7}
+.note a{font-weight:600}
+.field .value{margin-left:auto;color:#3e4653;font:12px Menlo,monospace}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row{gap:7px;flex-wrap:wrap}
+.end{justify-content:flex-end;gap:5px}
+.inline{gap:6px}
+.inline>button{flex:1}
+.minihead{justify-content:space-between;margin:17px 0 10px;gap:5px}
+.minihead h3{font-weight:600;font-size:14px}
+.minihead button{font-size:12px}
+.minihead:first-child{margin-top:0}
+.cut{border:0;border-top:1px solid var(--border);margin:18px 0}
+.tone{background:var(--wash);color:#262930;font-size:12px}
+.tone:hover{filter:brightness(.97);background:var(--wash)}
+.soft{background:#f2f3f6;color:#313640}
+.warn{color:#b63838}
+.warn:hover{background:#fdecec}
+.box{border:1px solid var(--border);border-radius:11px;padding:12px;margin-bottom:12px}
+.box .field{margin:0 0 8px}
+.box .minihead{margin:0 0 8px}
+.box .row{gap:2px}
+.box button{font-size:12px;padding:6px 9px}
+.full{width:100%}
+.tiny{font-size:12px}
+.thumb{gap:10px;margin-bottom:10px}
+.thumb img,.thumb .placeholder{width:62px;height:62px;border-radius:8px;object-fit:contain;background:#f5f6f8;flex:none}
+.thumb button:first-child{padding:0}
+.thumb div{min-width:0}
+.thumb b{font-size:13px;font-weight:520}
+.thumb .row{gap:3px}
+.thumb .row button{padding:5px 6px;font-size:12px}
+.thumb .row .warn{margin-left:auto}
+.strip{display:grid;gap:7px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
+.strip button{border:1px solid var(--border);padding:3px;aspect-ratio:1;min-width:0;background:#f9f9fa;border-radius:9px}
+.strip img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+.break{display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#mobilebar{display:none}
+#stop{position:fixed;bottom:12px;right:16px;background:#191c21;color:white;z-index:45;border-radius:22px;box-shadow:0 2px 13px #16171a35;padding:9px 15px}
+body.watch #top,body.watch #side,body.watch #panel,body.watch #bar,body.watch #tip,body.watch #mobilebar{display:none}
+body.watch #workspace{display:flex}
+body.watch main{display:flex;width:100%}
+body.watch #mount{border-radius:0}
+body.watch.phone #mount{border-radius:20px}
+#toast{position:fixed;z-index:97;left:50%;bottom:54px;transform:translateX(-50%);padding:12px 20px;background:#202129f5;color:white;border-radius:10px;max-width:min(455px,90vw);font-size:13px;box-shadow:0 4px 18px #26364c1f;width:max-content;pointer-events:none}
+#mask{position:fixed;inset:0;background:#191d284f;z-index:80;display:grid;place-items:center;padding:15px}
+#dialog{max-width:630px;width:100%;max-height:88vh;background:white;border-radius:19px;box-shadow:0 20px 120px #191c2a30;display:flex;flex-direction:column;overflow:hidden}
+.dialoghead{padding:19px 22px 12px;justify-content:space-between;flex:none}
+.dialoghead h2{font-size:19px}
+#dialogBody{padding:4px 23px 23px}
+#dialogBody p{margin:0 0 14px;line-height:1.85;color:#545967}
+#dialogBody b{color:#11141a}
+.pickgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px;margin:14px 0}
+.pickgrid button{display:block;white-space:normal;padding:6px;background:var(--soft)}
+.pickgrid button:hover{box-shadow:0 0 0 2px #353c45}
+.pickgrid img{width:100%;height:74px;object-fit:contain}
+.pickgrid small{font-size:11px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:4px}
+.photoView{max-width:100%;max-height:69vh;object-fit:contain;display:block;margin:auto}
+
+@media(max-width:1170px) {
+  #workspace{grid-template-columns:195px minmax(0,1fr) 309px}
+  .brand{width:176px}
+  #inspector{padding:15px}
+  .tools{gap:4px}
+  .tools button{padding:8px 11px}
+  #bar{padding:0 11px;gap:5px}
+  #hint{font-size:11px}
+  #tip{padding:0 10px}
+  #tabs{gap:13px}
+  .small button span{font-size:12px}
+  .navitem.small{padding-left:11px}
+  .navitem .num{font-size:10px}
+}
+
+@media(max-width:1010px) {
+  #status{display:none}
+  #tip b{display:none}
+  #workspace{grid-template-columns:184px minmax(0,1fr) 288px}
+  #tabs{gap:10px}
+  #trail{font-size:12px}
+  .navitem{padding-left:7px}
+  .navitem b{font-size:13px}
+}
+
+@media(max-width:900px) {
+  #top{height:59px;padding:0 12px}
+  .brand{width:auto;margin-right:auto}
+  .tools{margin-left:auto}
+  .tools button{font-size:12px;padding:8px}
+  .tools .ic{display:none}
+  #workspace{display:flex;flex:1}
+  #side,#panel,main{width:100%;display:none;border:0}
+  body[data-screen=side] #side,body[data-screen=main] main,body[data-screen=panel] #panel{display:flex}
+  #mobilebar{height:55px;flex:none;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around}
+  #mobilebar button.active{background:var(--wash);font-weight:650}
+  #stop{bottom:8px}
+  .device{display:none}
+  #inspector{padding:16px 21px}
+  #hint{font-size:12px}
+  #tabs{gap:22px}
+  #panelTitle{height:47px}
+  .navitem.small{padding-left:27px}
+  .small button span{font-size:14px}
+  .brand span{display:none}
+}
+
+@media(max-width:590px) {
+  .brand div{display:none}
+  .brand svg{width:30px}
+  #top{padding:0 10px;gap:1px}
+  #top button{padding:7px 6px}
+  #how{display:none}
+  #tip{padding:0 13px}
+  #top .ic{width:15px}
+  #tabs{gap:15px}
+}
+
+@media(max-width:350px) {
+  #top .brand{display:none}
+  .tools{margin-left:auto}
+  .tools button{font-size:11px}
+}
+#inspector.dropping{outline:2px dashed var(--accent);outline-offset:-6px;background:#f5f9ff}
+textarea[aria-invalid=true]{border-color:#d05545}
+#dialogBody{overflow:auto}
+#panelTitle>span:first-of-type,#documentName,.brand div{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#outline .small .ic{width:13px;height:13px}
+.pickgrid button[hidden]{display:none!important}
+body.watch[data-screen] #side,body.watch[data-screen] #panel{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-pen"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></g>
+<g id="i-undo"><path d="m8 5-5 5 5 5M3 10h11a6 6 0 0 1 6 6v3"/></g>
+<g id="i-screen"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2"/><path d="M12 17v4m-5 0h10"/></g>
+<g id="i-save"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></g>
+<g id="i-out"><path d="M11 5H4v15h15v-7M13 3h8v8m0-8L10 14"/></g>
+<g id="i-mobile"><rect x="6" y="2" width="12" height="20" rx="2.3"/><path d="M11 18h2"/></g>
+<g id="i-close"><path d="m6 6 12 12M6 18 18 6"/></g>
+<g id="i-folder"><path d="M2 19V5a1 1 0 0 1 1-1h6l3 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1ZM2 10h20"/></g>
+<g id="i-view"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></g>
+<g id="i-text"><path d="M5 7V4h14v3M12 4v16m-5 0h10"/></g>
+<g id="i-picture"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M3 17l5-4 4 3 5-5 4 3"/></g>
+<g id="i-find"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5 5"/></g>
+<g id="i-tri"><path d="m9 6 6 6-6 6"/></g>
+<g id="i-plus"><path d="M12 4v16M4 12h16"/></g>
+<g id="i-layers"><path d="m12 3-10 5 10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></g>
+<g id="i-link"><path d="m10 14 4-4M9 8l3-3a5 5 0 1 1 7 7l-3 3M15 16l-3 3a5 5 0 1 1-7-7l3-3"/></g>
+<g id="i-gear"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></g>
+</defs></svg>
+<header id="top">
+ <div class="brand"><svg viewBox="0 0 43 37" width="38" height="35" aria-hidden="true"><path fill="#FFD444" stroke="#e9b937" d="M3 29V6q0-3 3-3h11l4 4h16q3 0 3 3v20Z"/><rect x="7" y="9" width="29" height="19" rx="2" fill="white"/><path d="M1 16q-.5-3 3-3h35q3 0 3 3l-2 15q-.4 3-3 3H6q-3 0-3-3Z" fill="#FFCE35" stroke="#eab528"/><circle cx="21.5" cy="22.5" r="3.5" fill="#26262c"/></svg>
+ <div><b>作品集编辑器</b><span id="documentName">PORTFOLIO</span></div></div>
+ <button id="undo" title="撤销" aria-label="撤销" data-icon="undo"></button><button id="redo" title="重做" aria-label="重做" data-icon="undo"></button>
+ <span id="status">本地编辑</span>
+ <div class="tools"><button id="how">使用说明</button><button class="border" id="draft" data-icon="save">保存可编辑版</button><button class="primary" id="export" data-icon="out">导出展示版</button></div>
+</header>
+<div id="workspace">
+<aside id="side">
+ <div class="sidehead"><strong>页面与作品</strong><button class="square" data-icon="plus" id="plus" title="添加作品" aria-label="添加作品"></button></div>
+ <div class="search"><svg viewBox="0 0 24 24" class="ic"><use href="#i-find"/></svg><input type="search" id="q" autocomplete="off" placeholder="搜索项目或关键词" aria-label="搜索作品或署名"></div>
+ <nav id="outline"></nav>
+ <div class="tally" id="tally"></div>
+</aside>
+<main>
+ <div id="bar"><div id="trail"></div><div class="device"><button id="desktop" data-icon="screen" title="电脑" aria-label="电脑" class="active"></button><button id="phone" data-icon="mobile" title="手机" aria-label="手机"></button></div>
+ <button id="watch" data-icon="view">完整预览</button></div>
+ <div id="stage"><div id="mount"><iframe id="folio" title="作品集实时预览"></iframe></div></div>
+ <div id="tip"><span id="dot"></span><b>实时预览</b><span id="hint">点选文字或图片，在右侧修改</span><button id="back" data-icon="folder">回到封面</button></div>
+</main>
+<aside id="panel"><div id="panelTitle"></div><div id="tabs"></div><form id="inspector" onsubmit="return false" autocomplete="off"></form></aside>
+</div>
+<div id="mobilebar"><button data-screen="side" data-icon="layers">目录</button><button data-screen="main" data-icon="screen">预览</button><button data-screen="panel" data-icon="pen">编辑</button></div>
+<button id="stop" hidden data-icon="close">退出预览</button>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="mask" hidden><div id="dialog" role="dialog" aria-modal="true"><div class="dialoghead"><h2 id="dialogTitle"></h2><button id="dismiss" data-icon="close" aria-label="关闭"></button></div><div id="dialogBody"></div></div></div>
+<input type="file" multiple id="picker" hidden accept="image/png,image/jpeg,image/webp,image/avif,image/heic,.heic">
+<script id="payload" type="application/json">{"v":1,"data":{"info":{"name":"小满","en":"XIAO MAN","mail":"","subtitle":"视觉传达设计","stamp":"PORTFOLIO","area":"GRAPHIC DESIGN","years":"2026","heading":"你好，我是小满。","bio":"我从事海报、图形与插画设计，喜欢用几何形状画日常里遇到的小事。\n这是一份虚构的示例作品集。打开编辑器，点选文字或图片，即可换成自己的内容。","loc":"独立设计师 · 示例档案","avatar":"portrait","signature":"小满 · 虚构示例","instructions":"这里演示如何按发布平台整理作品。点击「看作品」可跳到对应项目。以下记录为虚构示例，未在外部平台发布。","cards":[{"key":"w1_0","image":"echo1","label":"回声音乐节"},{"key":"w2_0","image":"bloom1","label":"阳台来信"},{"key":"w3_0","image":"shelf1","label":"街角图书馆"},{"key":"w4_0","image":"bakery1","label":"早鸟面包房"},{"key":"w5_0","image":"walk1","label":"散步手记"},{"key":"w6_0","image":"mood1","label":"休息片刻"}],"font":"system","body":15,"headline":100,"scale":100,"rotate":-12,"tilt":5,"spread":32,"angle":3.8,"blur":9,"canvas":"#f1f2f7","foreground":"#191a1e","bg":"#ffffff","drag":"拖动旋转","snap":"点击按扣展开","spreadMsg":"点击内页查看 · Esc 合上","close":"合上文件袋","reset":"复位","returnText":"文件袋","search":"搜索标题、关键词或分工","view":"看作品","jumpIndex":"查阅作品索引","backTo":"返回文件袋","next":"下一页","enlarge":"点按图片放大","empty":"没有找到匹配的作品，请换一个关键词。","indexes":"示例署名","indexFilters":["全部","公众号","小红书","转载","故事分享"],"phoneHint":"点击标签查看","tabTitle":"视觉设计作品集","motion":"system"},"cats":[{"name":"关于我","title":"个人档案","en":"PROFILE","color":"#ffca36","paper":"#fff3c9","cover":["echo1","bloom1","walk1"],"desc":"小满 · 视觉传达设计","id":"c0","works":[]},{"name":"海报设计","title":"回声音乐节","en":"POSTERS","color":"#a5d649","paper":"#eef7d4","cover":["echo1","echo2","echo3"],"desc":"声音的形状","id":"c1","works":[{"id":"w1_0","name":"ECHO · 三天三种颜色","short":"","role":"主视觉与系列海报设计","desc":"把唱片的同心圆沿对角线错开，重叠出声音的回响。三张海报共用同一套版式，观众可以根据底色辨认演出日期。","media":["echo1","echo2","echo3"],"caps":["第一天 · 蓝","第二天 · 橙","第三天 · 深蓝"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":3,"special":"","draw":"再抽一张"}]},{"name":"插画","title":"阳台来信","en":"ILLUSTRATION","color":"#f99058","paper":"#ffeadb","cover":["bloom1","bloom2"],"desc":"画给花盆里的小住客","id":"c2","works":[{"id":"w2_0","name":"写给窗边的花","short":"","role":"角色设定与插画","desc":"把窗框画成邮票的边界，花朵刚好填满中间的空间。两张卡片交换了花瓣和背景的颜色，给同一扇窗换了个季节。","media":["bloom1","bloom2"],"caps":["第一封 · 橙花","第二封 · 白花"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":2,"special":"","draw":"再抽一张"}]},{"name":"图形系统","title":"街角图书馆","en":"SIGNAGE","color":"#5cbef2","paper":"#e1f4ff","cover":["shelf1","shelf2"],"desc":"从书页到路标","id":"c3","works":[{"id":"w3_0","name":"一本打开的书","short":"","role":"标志与导视系统设计","desc":"从摊开的两页纸提取图书馆标志。深绿底色贯穿标志与路牌，亮黄色留给方向箭头，让读者远远就能看到下一步往哪走。","media":["shelf1","shelf2"],"caps":["图书馆标志","室内方向指引"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":1,"special":"","draw":"再抽一张"}]},{"name":"品牌视觉","title":"早鸟面包房","en":"IDENTITY","color":"#f68baa","paper":"#ffe4ee","cover":["bakery1","bakery2"],"desc":"一只早起的小鸟","id":"c4","works":[{"id":"w4_0","name":"早鸟的一天","short":"","role":"品牌标志与包装设计","desc":"一只长着面包翅膀的小鸟成为店铺标志。招牌上用橙色，提袋上换成黄色，两处都保留了蓝底和白色鸟身。","media":["bakery1","bakery2"],"caps":["品牌图形","手提袋正面"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":2,"special":"","draw":"再抽一张"}]},{"name":"出版设计","title":"散步手记","en":"EDITORIAL","color":"#a897f5","paper":"#eee6ff","cover":["walk1","walk2"],"desc":"一本口袋大小的旅行记录","id":"c5","works":[{"id":"w5_0","name":"从上坡到下坡","short":"","role":"书籍装帧与内页设计","desc":"封面上，小路穿过色块向远处延伸。内页用相反的斜线表现上坡和下坡，再用圆形标记沿途的日光。","media":["walk1","walk2"],"caps":["封面","内页图形"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":1,"special":"","draw":"再抽一张"}]},{"name":"互动设计","title":"休息片刻","en":"PLAYGROUND","color":"#49c9b5","paper":"#d9f6f0","cover":["mood1","mood2","mood3"],"desc":"抽一张今天的休息卡","id":"c6","works":[{"id":"w6_0","name":"下一分钟做什么？","short":"","role":"互动策划与卡片设计","desc":"给忙碌的下午准备了三张卡片。每点一次抽取按钮，都会换一条休息建议。试试抽出下一分钟的安排。","media":["mood1","mood2","mood3"],"caps":["走动一下","闭眼休息","玩个小游戏"],"links":[],"metric":"","source":"","position":"right","height":50,"spread":1,"special":"draw","draw":"再抽一张"}]},{"name":"作品索引","title":"发布记录与分工","en":"INDEX","color":"#fc7864","paper":"#ffe7e3","cover":["shelf2","mood2","echo2"],"desc":"六个示例项目","id":"c7","works":[]}],"sources":[{"id":"s1","target":"w1_0","topic":"c1","name":"回声音乐节","role":"主视觉与系列海报设计","platform":"公众号","kind":"文图","aliases":"音乐节 海报 配色","note":"示例记录","links":[]},{"id":"s2","target":"w2_0","topic":"c2","name":"阳台来信","role":"角色设定与插画","platform":"小红书","kind":"笔记","aliases":"插画 花卉 明信片","note":"示例记录","links":[]},{"id":"s3","target":"w3_0","topic":"c3","name":"街角图书馆","role":"标志与导视系统设计","platform":"公众号","kind":"文图","aliases":"标识 公共空间 导视","note":"示例记录","links":[]},{"id":"s4","target":"w4_0","topic":"c4","name":"早鸟面包房","role":"品牌标志与包装设计","platform":"小红书","kind":"作品","aliases":"烘焙 视觉识别 手提袋","note":"示例记录","links":[]},{"id":"s5","target":"w5_0","topic":"c5","name":"散步手记","role":"书籍装帧与内页设计","platform":"转载","kind":"文图","aliases":"散步 图书 版式","note":"示例记录","links":[]},{"id":"s6","target":"w6_0","topic":"c6","name":"休息片刻","role":"互动策划与卡片设计","platform":"小红书","kind":"分享","aliases":"抽卡 互动 休息","note":"示例记录","links":[]}]},"art":{"portrait":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI2MDAiIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDMwMCkiPjxwYXRoIGQ9Ik0tNDctMTAwTDAtMTg4TDQ3LTEwMEwxMzYtMTM2TDEwMC00N0wxODggMEwxMDAgNDdMMTM2IDEzNkw0NyAxMDBMMCAxODhMLTQ3IDEwMEwtMTM2IDEzNkwtMTAwIDQ3TC0xODggMEwtMTAwLTQ3TC0xMzYtMTM2WiIgZmlsbD0iIzA2Njc1NiIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5NiIgZmlsbD0iI2ZmY2UzMCIvPjwvZz48Y2lyY2xlIGN4PSIyNjUiIGN5PSIyODMiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyODMiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMjY4IDMxMHEzMiA0MyA2NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzI2NDMiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+","tportrait":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgNjAwIDYwMCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI2MDAiIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAwIDMwMCkiPjxwYXRoIGQ9Ik0tNDctMTAwTDAtMTg4TDQ3LTEwMEwxMzYtMTM2TDEwMC00N0wxODggMEwxMDAgNDdMMTM2IDEzNkw0NyAxMDBMMCAxODhMLTQ3IDEwMEwtMTM2IDEzNkwtMTAwIDQ3TC0xODggMEwtMTAwLTQ3TC0xMzYtMTM2WiIgZmlsbD0iIzA2Njc1NiIvPjxjaXJjbGUgY3g9IjAiIGN5PSIwIiByPSI5NiIgZmlsbD0iI2ZmY2UzMCIvPjwvZz48Y2lyY2xlIGN4PSIyNjUiIGN5PSIyODMiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIyODMiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMjY4IDMxMHEzMiA0MyA2NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzI2NDMiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+","echo1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMjU0YmVhIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iI2Q2ZWY2NyI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZjY1MzMiPjAxPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZjY1MzMiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iI2Q2ZWY2NyIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjMjU0YmVhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iI2Q2ZWY2NyIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjMjU0YmVhIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmY2NTMzIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iI2Q2ZWY2NyIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2Q2ZWY2NyI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2Q2ZWY2NyI+SlVOIDAxPC90ZXh0Pjwvc3ZnPg==","techo1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMjU0YmVhIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iI2Q2ZWY2NyI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZjY1MzMiPjAxPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZjY1MzMiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iI2Q2ZWY2NyIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjMjU0YmVhIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iI2Q2ZWY2NyIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjMjU0YmVhIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiNkNmVmNjciLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmY2NTMzIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iI2Q2ZWY2NyIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2Q2ZWY2NyI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2Q2ZWY2NyI+SlVOIDAxPC90ZXh0Pjwvc3ZnPg==","echo2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmY2NTMzIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iIzE3MjY0MyI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZmY0ZGEiPjAyPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZmY0ZGEiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZmY0ZGEiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iIzE3MjY0MyIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzE3MjY0MyI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzE3MjY0MyI+SlVOIDAyPC90ZXh0Pjwvc3ZnPg==","techo2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmY2NTMzIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iIzE3MjY0MyI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZmY0ZGEiPjAyPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZmY0ZGEiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiNmZjY1MzMiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZmY0ZGEiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iIzE3MjY0MyIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzE3MjY0MyI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzE3MjY0MyI+SlVOIDAyPC90ZXh0Pjwvc3ZnPg==","echo3":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMTcyNjQzIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iI2ZmYjdjNCI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZmNlMzAiPjAzPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZmNlMzAiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjZmZiN2M0Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iI2ZmYjdjNCIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjZmZiN2M0Ii8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iI2ZmYjdjNCIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZmNlMzAiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iI2ZmYjdjNCIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2ZmYjdjNCI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2ZmYjdjNCI+SlVOIDAzPC90ZXh0Pjwvc3ZnPg==","techo3":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMTcyNjQzIi8+PHRleHQgeD0iMzMiIHk9IjEzNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iI2ZmYjdjNCI+RUNITzwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjY4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMzYiIGZpbGw9IiNmZmNlMzAiPjAzPC90ZXh0Pjx0ZXh0IHg9IjQ3MyIgeT0iMTA0IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiNmZmNlMzAiPkxJVkU8L3RleHQ+PGNpcmNsZSBjeD0iMTg2IiBjeT0iNTEwIiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjIyNCIgY3k9IjQ3NiIgcj0iMTQ1IiBmaWxsPSIjZmZiN2M0Ii8+PGNpcmNsZSBjeD0iMjI0IiBjeT0iNDc2IiByPSIxMzAiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0NDIiIHI9IjE0NSIgZmlsbD0iI2ZmYjdjNCIvPjxjaXJjbGUgY3g9IjI2MiIgY3k9IjQ0MiIgcj0iMTMwIiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDA4IiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDgiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzOCIgY3k9IjM3NCIgcj0iMTQ1IiBmaWxsPSIjZmZiN2M0Ii8+PGNpcmNsZSBjeD0iMzM4IiBjeT0iMzc0IiByPSIxMzAiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNDAiIHI9IjE0NSIgZmlsbD0iI2ZmYjdjNCIvPjxjaXJjbGUgY3g9IjM3NiIgY3k9IjM0MCIgcj0iMTMwIiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iNDE0IiBjeT0iMzA2IiByPSIxNDUiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMDYiIHI9IjEzMCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjQxNCIgY3k9IjMwNiIgcj0iNDciIGZpbGw9IiNmZmNlMzAiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI1MTAiIHI9IjI0IiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMzQiIHk9IjY5MSIgd2lkdGg9IjUzMiIgaGVpZ2h0PSIzIiByeD0iMCIgZmlsbD0iI2ZmYjdjNCIvPjx0ZXh0IHg9IjM0IiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2ZmYjdjNCI+T1BFTiBBSVIgICAvICAgU09VTkQgRkVTVC48L3RleHQ+PHRleHQgeD0iNDgyIiB5PSI3MjkiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyMSIgZmlsbD0iI2ZmYjdjNCI+SlVOIDAzPC90ZXh0Pjwvc3ZnPg==","bloom1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iNTgiIHk9IjYyIiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjU5MyIgcng9IjIzMiIgZmlsbD0iIzA2Njc1NiIvPjxyZWN0IHg9IjU4IiB5PSIzNDkiIHdpZHRoPSI0ODQiIGhlaWdodD0iMzA1IiByeD0iMCIgZmlsbD0iIzA2Njc1NiIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMzOSIgcj0iMjA3IiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iOTMiIHk9IjMzOSIgd2lkdGg9IjQxNCIgaGVpZ2h0PSIyNzciIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHBhdGggZD0iTTI4NSA1OTVWNDA5SDMxNVY1MzhRMzY1IDQ2MCA0NTQgNDc1UTM5OSA1NjEgMzE1IDU1OVY2MDBIMjg1VjU0NVExOTggNTU5IDE0MCA0NzdRMjQwIDQ2MiAyODUgNTIyWiIgZmlsbD0iIzA2Njc1NiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMzApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmZjZTMwIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzM3cTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTg1IDU2N0g0MTVMMzk3IDY0OEgyMDNaIiBmaWxsPSIjZmY2NTMzIi8+PHRleHQgeD0iNjEiIHk9IjcxNyIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI4IiBmaWxsPSIjMDY2NzU2Ij5CQUxDT05ZIFBPU1Q8L3RleHQ+PHRleHQgeD0iNDcxIiB5PSI3MTciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzA2Njc1NiI+MDEgLyAwMjwvdGV4dD48L3N2Zz4=","tbloom1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iNTgiIHk9IjYyIiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjU5MyIgcng9IjIzMiIgZmlsbD0iIzA2Njc1NiIvPjxyZWN0IHg9IjU4IiB5PSIzNDkiIHdpZHRoPSI0ODQiIGhlaWdodD0iMzA1IiByeD0iMCIgZmlsbD0iIzA2Njc1NiIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMzOSIgcj0iMjA3IiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iOTMiIHk9IjMzOSIgd2lkdGg9IjQxNCIgaGVpZ2h0PSIyNzciIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHBhdGggZD0iTTI4NSA1OTVWNDA5SDMxNVY1MzhRMzY1IDQ2MCA0NTQgNDc1UTM5OSA1NjEgMzE1IDU1OVY2MDBIMjg1VjU0NVExOTggNTU5IDE0MCA0NzdRMjQwIDQ2MiAyODUgNTIyWiIgZmlsbD0iIzA2Njc1NiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMzApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmZjZTMwIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzM3cTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTg1IDU2N0g0MTVMMzk3IDY0OEgyMDNaIiBmaWxsPSIjZmY2NTMzIi8+PHRleHQgeD0iNjEiIHk9IjcxNyIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI4IiBmaWxsPSIjMDY2NzU2Ij5CQUxDT05ZIFBPU1Q8L3RleHQ+PHRleHQgeD0iNDcxIiB5PSI3MTciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzA2Njc1NiI+MDEgLyAwMjwvdGV4dD48L3N2Zz4=","bloom2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PHJlY3QgeD0iNTgiIHk9IjYyIiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjU5MyIgcng9IjIzMiIgZmlsbD0iIzI1NGJlYSIvPjxyZWN0IHg9IjU4IiB5PSIzNDkiIHdpZHRoPSI0ODQiIGhlaWdodD0iMzA1IiByeD0iMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMzOSIgcj0iMjA3IiBmaWxsPSIjZDZlZjY3Ii8+PHJlY3QgeD0iOTMiIHk9IjMzOSIgd2lkdGg9IjQxNCIgaGVpZ2h0PSIyNzciIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PHBhdGggZD0iTTI4NSA1OTVWNDA5SDMxNVY1MzhRMzY1IDQ2MCA0NTQgNDc1UTM5OSA1NjEgMzE1IDU1OVY2MDBIMjg1VjU0NVExOTggNTU5IDE0MCA0NzdRMjQwIDQ2MiAyODUgNTIyWiIgZmlsbD0iIzI1NGJlYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMzApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZmZmNGRhIi8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmY2NTMzIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzM3cTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTg1IDU2N0g0MTVMMzk3IDY0OEgyMDNaIiBmaWxsPSIjZmZmNGRhIi8+PHRleHQgeD0iNjEiIHk9IjcxNyIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI4IiBmaWxsPSIjMjU0YmVhIj5CQUxDT05ZIFBPU1Q8L3RleHQ+PHRleHQgeD0iNDcxIiB5PSI3MTciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzI1NGJlYSI+MDIgLyAwMjwvdGV4dD48L3N2Zz4=","tbloom2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PHJlY3QgeD0iNTgiIHk9IjYyIiB3aWR0aD0iNDg0IiBoZWlnaHQ9IjU5MyIgcng9IjIzMiIgZmlsbD0iIzI1NGJlYSIvPjxyZWN0IHg9IjU4IiB5PSIzNDkiIHdpZHRoPSI0ODQiIGhlaWdodD0iMzA1IiByeD0iMCIgZmlsbD0iIzI1NGJlYSIvPjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMzOSIgcj0iMjA3IiBmaWxsPSIjZDZlZjY3Ii8+PHJlY3QgeD0iOTMiIHk9IjMzOSIgd2lkdGg9IjQxNCIgaGVpZ2h0PSIyNzciIHJ4PSIwIiBmaWxsPSIjZDZlZjY3Ii8+PHBhdGggZD0iTTI4NSA1OTVWNDA5SDMxNVY1MzhRMzY1IDQ2MCA0NTQgNDc1UTM5OSA1NjEgMzE1IDU1OVY2MDBIMjg1VjU0NVExOTggNTU5IDE0MCA0NzdRMjQwIDQ2MiAyODUgNTIyWiIgZmlsbD0iIzI1NGJlYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMzApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZmZmNGRhIi8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmY2NTMzIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMxMCIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzM3cTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTg1IDU2N0g0MTVMMzk3IDY0OEgyMDNaIiBmaWxsPSIjZmZmNGRhIi8+PHRleHQgeD0iNjEiIHk9IjcxNyIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI4IiBmaWxsPSIjMjU0YmVhIj5CQUxDT05ZIFBPU1Q8L3RleHQ+PHRleHQgeD0iNDcxIiB5PSI3MTciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzI1NGJlYSI+MDIgLyAwMjwvdGV4dD48L3N2Zz4=","shelf1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PHBhdGggZD0iTTkwIDIyM0wyNzAgMjU0VjUxMUw5MCA0ODBaTTMxNCAyNTRMNDk0IDIyM1Y0ODBMMzE0IDUxMVoiIGZpbGw9IiNmZmY0ZGEiLz48cGF0aCBkPSJNMTEyIDEyMUgyMTZWMjAwSDExMlpNMjM4IDEyMUgzNDJWMjAwSDIzOFpNMzY0IDEyMUg0NjhWMjAwSDM2NFoiIGZpbGw9IiNmZmNlMzAiLz48dGV4dCB4PSI4MiIgeT0iNjI2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNzMiIGZpbGw9IiNmZmY0ZGEiPkxJQlJBUlk8L3RleHQ+PHRleHQgeD0iODciIHk9IjY3NSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZDZlZjY3Ij5TSUdOIFNZU1RFTSAgICAwMTwvdGV4dD48L3N2Zz4=","tshelf1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PHBhdGggZD0iTTkwIDIyM0wyNzAgMjU0VjUxMUw5MCA0ODBaTTMxNCAyNTRMNDk0IDIyM1Y0ODBMMzE0IDUxMVoiIGZpbGw9IiNmZmY0ZGEiLz48cGF0aCBkPSJNMTEyIDEyMUgyMTZWMjAwSDExMlpNMjM4IDEyMUgzNDJWMjAwSDIzOFpNMzY0IDEyMUg0NjhWMjAwSDM2NFoiIGZpbGw9IiNmZmNlMzAiLz48dGV4dCB4PSI4MiIgeT0iNjI2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iNzMiIGZpbGw9IiNmZmY0ZGEiPkxJQlJBUlk8L3RleHQ+PHRleHQgeD0iODciIHk9IjY3NSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjI0IiBmaWxsPSIjZDZlZjY3Ij5TSUdOIFNZU1RFTSAgICAwMTwvdGV4dD48L3N2Zz4=","shelf2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iNTIiIHk9IjEwMCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSIxNTQiIHJ4PSIxMiIgZmlsbD0iIzA2Njc1NiIvPjxyZWN0IHg9IjUyIiB5PSIyODMiIHdpZHRoPSI0OTYiIGhlaWdodD0iMTU0IiByeD0iMTIiIGZpbGw9IiMwNjY3NTYiLz48cmVjdCB4PSI1MiIgeT0iNDY2IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjE1NCIgcng9IjEyIiBmaWxsPSIjMDY2NzU2Ii8+PHRleHQgeD0iODQiIHk9IjE5NSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjQ0IiBmaWxsPSIjZmZmNGRhIj5SRUFESU5HPC90ZXh0Pjx0ZXh0IHg9IjgzIiB5PSIzNzciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI0NCIgZmlsbD0iI2ZmZjRkYSI+UkVUVVJOPC90ZXh0Pjx0ZXh0IHg9Ijg0IiB5PSI1NTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI0NCIgZmlsbD0iI2ZmZjRkYSI+RVhJVDwvdGV4dD48cGF0aCBkPSJNMzkxIDE2NEg0NThMNDM4IDE0NEw0NTQgMTI4TDUwMSAxNzZMNDU0IDIyNEw0MzggMjA4TDQ1OCAxODhIMzkxWiBNNDk4IDM0Nkg0MzJMNDUyIDMyNkw0MzYgMzEwTDM4OCAzNThMNDM2IDQwNkw0NTIgMzkwTDQzMiAzNzBINDk4WiBNNDMwIDU5NFY1MjZMNDEwIDU0NkwzOTQgNTMwTDQ0MiA0ODJMNDkwIDUzMEw0NzQgNTQ2TDQ1NCA1MjZWNTk0WiIgZmlsbD0iI2ZmY2UzMCIvPjx0ZXh0IHg9IjUyIiB5PSI2OTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzA2Njc1NiI+U0lHTiBTWVNURU0gICAgMDI8L3RleHQ+PC9zdmc+","tshelf2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iNTIiIHk9IjEwMCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSIxNTQiIHJ4PSIxMiIgZmlsbD0iIzA2Njc1NiIvPjxyZWN0IHg9IjUyIiB5PSIyODMiIHdpZHRoPSI0OTYiIGhlaWdodD0iMTU0IiByeD0iMTIiIGZpbGw9IiMwNjY3NTYiLz48cmVjdCB4PSI1MiIgeT0iNDY2IiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjE1NCIgcng9IjEyIiBmaWxsPSIjMDY2NzU2Ii8+PHRleHQgeD0iODQiIHk9IjE5NSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjQ0IiBmaWxsPSIjZmZmNGRhIj5SRUFESU5HPC90ZXh0Pjx0ZXh0IHg9IjgzIiB5PSIzNzciIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI0NCIgZmlsbD0iI2ZmZjRkYSI+UkVUVVJOPC90ZXh0Pjx0ZXh0IHg9Ijg0IiB5PSI1NTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI0NCIgZmlsbD0iI2ZmZjRkYSI+RVhJVDwvdGV4dD48cGF0aCBkPSJNMzkxIDE2NEg0NThMNDM4IDE0NEw0NTQgMTI4TDUwMSAxNzZMNDU0IDIyNEw0MzggMjA4TDQ1OCAxODhIMzkxWiBNNDk4IDM0Nkg0MzJMNDUyIDMyNkw0MzYgMzEwTDM4OCAzNThMNDM2IDQwNkw0NTIgMzkwTDQzMiAzNzBINDk4WiBNNDMwIDU5NFY1MjZMNDEwIDU0NkwzOTQgNTMwTDQ0MiA0ODJMNDkwIDUzMEw0NzQgNTQ2TDQ1NCA1MjZWNTk0WiIgZmlsbD0iI2ZmY2UzMCIvPjx0ZXh0IHg9IjUyIiB5PSI2OTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzA2Njc1NiI+U0lHTiBTWVNURU0gICAgMDI8L3RleHQ+PC9zdmc+","bakery1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMzM5IiByPSIyNjYiIGZpbGw9IiMyNTRiZWEiLz48cGF0aCBkPSJNMTAwIDM5MFE3MCAyODAgMTUzIDI4M0wxNzEgMjg4UTE0OSAxMTkgMzMxIDEyMVE0ODAgMTIzIDQ3NSAzMjZRNTE1IDU1OSAyOTYgNTU4UTE0MyA1NTcgMTAwIDM5MFoiIGZpbGw9IiNmZmY0ZGEiLz48cGF0aCBkPSJNNDU5IDI2OEw1NTMgMzAwTDQ2MCAzMjBaIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzk0IiBjeT0iMjU1IiByPSIxMiIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0xNDIgMzQxUTMzMCAyNDcgMzQyIDM3NlEzMDUgNDg3IDE0MiAzNDFaIiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMjI4IiB5PSI1NDkiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2MSIgcng9IjAiIGZpbGw9IiNmZmY0ZGEiLz48cmVjdCB4PSIzNDIiIHk9IjU0OSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjYxIiByeD0iMCIgZmlsbD0iI2ZmZjRkYSIvPjx0ZXh0IHg9IjUwIiB5PSI3MTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI3NSIgZmlsbD0iI2ZmZjRkYSI+RUFSTFkgQklSRDwvdGV4dD48L3N2Zz4=","tbakery1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMzM5IiByPSIyNjYiIGZpbGw9IiMyNTRiZWEiLz48cGF0aCBkPSJNMTAwIDM5MFE3MCAyODAgMTUzIDI4M0wxNzEgMjg4UTE0OSAxMTkgMzMxIDEyMVE0ODAgMTIzIDQ3NSAzMjZRNTE1IDU1OSAyOTYgNTU4UTE0MyA1NTcgMTAwIDM5MFoiIGZpbGw9IiNmZmY0ZGEiLz48cGF0aCBkPSJNNDU5IDI2OEw1NTMgMzAwTDQ2MCAzMjBaIiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzk0IiBjeT0iMjU1IiByPSIxMiIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0xNDIgMzQxUTMzMCAyNDcgMzQyIDM3NlEzMDUgNDg3IDE0MiAzNDFaIiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMjI4IiB5PSI1NDkiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2MSIgcng9IjAiIGZpbGw9IiNmZmY0ZGEiLz48cmVjdCB4PSIzNDIiIHk9IjU0OSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjYxIiByeD0iMCIgZmlsbD0iI2ZmZjRkYSIvPjx0ZXh0IHg9IjUwIiB5PSI3MTIiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI3NSIgZmlsbD0iI2ZmZjRkYSI+RUFSTFkgQklSRDwvdGV4dD48L3N2Zz4=","bakery2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMTQyIiB5PSIxMTQiIHdpZHRoPSIzMTYiIGhlaWdodD0iMTAyIiByeD0iNDIiIGZpbGw9IiMyNTRiZWEiLz48cmVjdCB4PSIxNjYiIHk9IjEzNiIgd2lkdGg9IjI2OCIgaGVpZ2h0PSI3OCIgcng9IjI5IiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iNjIiIHk9IjE5MyIgd2lkdGg9IjQ3NiIgaGVpZ2h0PSI0NjciIHJ4PSIyMCIgZmlsbD0iIzI1NGJlYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCAxNzUpc2NhbGUoLjY1KSI+PHBhdGggZD0iTTEwMCAzOTBRNzAgMjgwIDE1MyAyODNMMTcxIDI4OFExNDkgMTE5IDMzMSAxMjFRNDgwIDEyMyA0NzUgMzI2UTUxNSA1NTkgMjk2IDU1OFExNDMgNTU3IDEwMCAzOTBaIiBmaWxsPSIjZmZmNGRhIi8+PHBhdGggZD0iTTQ1OSAyNjhMNTUzIDMwMEw0NjAgMzIwWiIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjM5NCIgY3k9IjI1NSIgcj0iMTIiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMTQyIDM0MVEzMzAgMjQ3IDM0MiAzNzZRMzA1IDQ4NyAxNDIgMzQxWiIgZmlsbD0iI2ZmY2UzMCIvPjxyZWN0IHg9IjIyOCIgeT0iNTQ5IiB3aWR0aD0iMjAiIGhlaWdodD0iNjEiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iMzQyIiB5PSI1NDkiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2MSIgcng9IjAiIGZpbGw9IiNmZmY0ZGEiLz48L2c+PHRleHQgeD0iMTM0IiB5PSI2MTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI1MiIgZmlsbD0iI2ZmZjRkYSI+RUFSTFkgQklSRDwvdGV4dD48L3N2Zz4=","tbakery2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iMTQyIiB5PSIxMTQiIHdpZHRoPSIzMTYiIGhlaWdodD0iMTAyIiByeD0iNDIiIGZpbGw9IiMyNTRiZWEiLz48cmVjdCB4PSIxNjYiIHk9IjEzNiIgd2lkdGg9IjI2OCIgaGVpZ2h0PSI3OCIgcng9IjI5IiBmaWxsPSIjZmZjZTMwIi8+PHJlY3QgeD0iNjIiIHk9IjE5MyIgd2lkdGg9IjQ3NiIgaGVpZ2h0PSI0NjciIHJ4PSIyMCIgZmlsbD0iIzI1NGJlYSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCAxNzUpc2NhbGUoLjY1KSI+PHBhdGggZD0iTTEwMCAzOTBRNzAgMjgwIDE1MyAyODNMMTcxIDI4OFExNDkgMTE5IDMzMSAxMjFRNDgwIDEyMyA0NzUgMzI2UTUxNSA1NTkgMjk2IDU1OFExNDMgNTU3IDEwMCAzOTBaIiBmaWxsPSIjZmZmNGRhIi8+PHBhdGggZD0iTTQ1OSAyNjhMNTUzIDMwMEw0NjAgMzIwWiIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjM5NCIgY3k9IjI1NSIgcj0iMTIiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMTQyIDM0MVEzMzAgMjQ3IDM0MiAzNzZRMzA1IDQ4NyAxNDIgMzQxWiIgZmlsbD0iI2ZmY2UzMCIvPjxyZWN0IHg9IjIyOCIgeT0iNTQ5IiB3aWR0aD0iMjAiIGhlaWdodD0iNjEiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHJlY3QgeD0iMzQyIiB5PSI1NDkiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2MSIgcng9IjAiIGZpbGw9IiNmZmY0ZGEiLz48L2c+PHRleHQgeD0iMTM0IiB5PSI2MTgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI1MiIgZmlsbD0iI2ZmZjRkYSI+RUFSTFkgQklSRDwvdGV4dD48L3N2Zz4=","walk1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHRleHQgeD0iMzgiIHk9Ijc3IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMxNzI2NDMiPkZJRUxEIE5PVEVTICAgIC8gICAgVk9MLiAwMTwvdGV4dD48dGV4dCB4PSIzMiIgeT0iMjA2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTM0IiBmaWxsPSIjMTcyNjQzIj5XQUxLUzwvdGV4dD48cGF0aCBkPSJNMCAzMTdMNjAwIDU1NlY3NjBIMFoiIGZpbGw9IiMwNjY3NTYiLz48cGF0aCBkPSJNNjAwIDMwNUwwIDYwMFY3NjBINjAwWiIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjMyMCIgcj0iNTMiIGZpbGw9IiNmZmNlMzAiLz48cGF0aCBkPSJNMzEwIDQ0NlE0NjIgNDkwIDMxNSA1MjBUMjkyIDYxN1QyODUgNzYwSDcwUTM0NSA2NjYgMTk2IDYyNlQyNzUgNTA5VDMxMCA0NDZaIiBmaWxsPSIjZmZmNGRhIi8+PC9zdmc+","twalk1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHRleHQgeD0iMzgiIHk9Ijc3IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMxNzI2NDMiPkZJRUxEIE5PVEVTICAgIC8gICAgVk9MLiAwMTwvdGV4dD48dGV4dCB4PSIzMiIgeT0iMjA2IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTM0IiBmaWxsPSIjMTcyNjQzIj5XQUxLUzwvdGV4dD48cGF0aCBkPSJNMCAzMTdMNjAwIDU1NlY3NjBIMFoiIGZpbGw9IiMwNjY3NTYiLz48cGF0aCBkPSJNNjAwIDMwNUwwIDYwMFY3NjBINjAwWiIgZmlsbD0iI2ZmNjUzMyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjMyMCIgcj0iNTMiIGZpbGw9IiNmZmNlMzAiLz48cGF0aCBkPSJNMzEwIDQ0NlE0NjIgNDkwIDMxNSA1MjBUMjkyIDYxN1QyODUgNzYwSDcwUTM0NSA2NjYgMTk2IDYyNlQyNzUgNTA5VDMxMCA0NDZaIiBmaWxsPSIjZmZmNGRhIi8+PC9zdmc+","walk2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHRleHQgeD0iMzciIHk9IjgyIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMxNzI2NDMiPk5PVEVTICAgIC8gICAgMDI8L3RleHQ+PHJlY3QgeD0iMzciIHk9IjEzMyIgd2lkdGg9IjI0MSIgaGVpZ2h0PSI0MjgiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PGNpcmNsZSBjeD0iMTYzIiBjeT0iMjYxIiByPSI2NCIgZmlsbD0iI2Q2ZWY2NyIvPjxwYXRoIGQ9Ik0zNyA0NzJMMjc4IDMxMVY1NjFIMzdaIiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iMzE4IiB5PSIyMzYiIHdpZHRoPSIyNDEiIGhlaWdodD0iNDI4IiByeD0iMCIgZmlsbD0iI2ZmNjUzMyIvPjxwYXRoIGQ9Ik0zMTggNTIzTDU1OSAzMjlWNjY0SDMxOFoiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSI0MzEiIGN5PSIzNzUiIHI9IjY2IiBmaWxsPSIjZmZjZTMwIi8+PHRleHQgeD0iMzUiIHk9IjYxNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMTcyNjQzIj5VUEhJTEw8L3RleHQ+PHRleHQgeD0iMzE1IiB5PSI3MTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzE3MjY0MyI+RE9XTkhJTEw8L3RleHQ+PC9zdmc+","twalk2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZmNGRhIi8+PHRleHQgeD0iMzciIHk9IjgyIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMxNzI2NDMiPk5PVEVTICAgIC8gICAgMDI8L3RleHQ+PHJlY3QgeD0iMzciIHk9IjEzMyIgd2lkdGg9IjI0MSIgaGVpZ2h0PSI0MjgiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PGNpcmNsZSBjeD0iMTYzIiBjeT0iMjYxIiByPSI2NCIgZmlsbD0iI2Q2ZWY2NyIvPjxwYXRoIGQ9Ik0zNyA0NzJMMjc4IDMxMVY1NjFIMzdaIiBmaWxsPSIjZmZiN2M0Ii8+PHJlY3QgeD0iMzE4IiB5PSIyMzYiIHdpZHRoPSIyNDEiIGhlaWdodD0iNDI4IiByeD0iMCIgZmlsbD0iI2ZmNjUzMyIvPjxwYXRoIGQ9Ik0zMTggNTIzTDU1OSAzMjlWNjY0SDMxOFoiIGZpbGw9IiMyNTRiZWEiLz48Y2lyY2xlIGN4PSI0MzEiIGN5PSIzNzUiIHI9IjY2IiBmaWxsPSIjZmZjZTMwIi8+PHRleHQgeD0iMzUiIHk9IjYxNSIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMTcyNjQzIj5VUEhJTEw8L3RleHQ+PHRleHQgeD0iMzE1IiB5PSI3MTEiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzE3MjY0MyI+RE9XTkhJTEw8L3RleHQ+PC9zdmc+","mood1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMjU0YmVhIi8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNmZmI3YzQiPkEgTElUVExFIEJSRUFLICAgLyAgIDAxPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMjApIj48cGF0aCBkPSJNLTQ3LTEwMEwwLTE4OEw0Ny0xMDBMMTM2LTEzNkwxMDAtNDdMMTg4IDBMMTAwIDQ3TDEzNiAxMzZMNDcgMTAwTDAgMTg4TC00NyAxMDBMLTEzNiAxMzZMLTEwMCA0N0wtMTg4IDBMLTEwMC00N0wtMTM2LTEzNloiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOTYiIGZpbGw9IiNmZjY1MzMiLz48L2c+PGNpcmNsZSBjeD0iMjY1IiBjeT0iMzA1IiByPSI4IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzM1IiBjeT0iMzA1IiByPSI4IiBmaWxsPSIjMTcyNjQzIi8+PHBhdGggZD0iTTI2OCAzMzJxMzIgNDMgNjQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyNjQzIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjUxIiB5PSI2ODgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxMzciIGZpbGw9IiNmZmI3YzQiPk1PVkU8L3RleHQ+PC9zdmc+","tmood1":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMjU0YmVhIi8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNmZmI3YzQiPkEgTElUVExFIEJSRUFLICAgLyAgIDAxPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMjApIj48cGF0aCBkPSJNLTQ3LTEwMEwwLTE4OEw0Ny0xMDBMMTM2LTEzNkwxMDAtNDdMMTg4IDBMMTAwIDQ3TDEzNiAxMzZMNDcgMTAwTDAgMTg4TC00NyAxMDBMLTEzNiAxMzZMLTEwMCA0N0wtMTg4IDBMLTEwMC00N0wtMTM2LTEzNloiIGZpbGw9IiNmZmI3YzQiLz48Y2lyY2xlIGN4PSIwIiBjeT0iMCIgcj0iOTYiIGZpbGw9IiNmZjY1MzMiLz48L2c+PGNpcmNsZSBjeD0iMjY1IiBjeT0iMzA1IiByPSI4IiBmaWxsPSIjMTcyNjQzIi8+PGNpcmNsZSBjeD0iMzM1IiBjeT0iMzA1IiByPSI4IiBmaWxsPSIjMTcyNjQzIi8+PHBhdGggZD0iTTI2OCAzMzJxMzIgNDMgNjQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTcyNjQzIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjx0ZXh0IHg9IjUxIiB5PSI2ODgiIGZvbnQtZmFtaWx5PSJBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIxMzciIGZpbGw9IiNmZmI3YzQiPk1PVkU8L3RleHQ+PC9zdmc+","mood2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNkNmVmNjciPkEgTElUVExFIEJSRUFLICAgLyAgIDAyPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMjApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmZmNGRhIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMwNSIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMwNSIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzMycTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI1MSIgeT0iNjg4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTM3IiBmaWxsPSIjZDZlZjY3Ij5SRVNUPC90ZXh0Pjwvc3ZnPg==","tmood2":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjMDY2NzU2Ii8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNkNmVmNjciPkEgTElUVExFIEJSRUFLICAgLyAgIDAyPC90ZXh0PjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwMCAzMjApIj48cGF0aCBkPSJNMC04NkMtNTMtMjE1IDUzLTIxNSAwLTg2QzEzMi0yMjUgMjE1LTEzMiA4NiAwQzIxNS01MyAyMTUgNTMgODYgMEMyMjUgMTMyIDEzMiAyMjUgMCA4NkM1MyAyMTUtNTMgMjE1IDAgODZDLTEzMiAyMjUtMjI1IDEzMi04NiAwQy0yMTUgNTMtMjE1LTUzLTg2IDBDLTIyNS0xMzItMTMyLTIyNSAwLTg2IiBmaWxsPSIjZDZlZjY3Ii8+PGNpcmNsZSBjeD0iMCIgY3k9IjAiIHI9IjkyIiBmaWxsPSIjZmZmNGRhIi8+PC9nPjxjaXJjbGUgY3g9IjI2NSIgY3k9IjMwNSIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxjaXJjbGUgY3g9IjMzNSIgY3k9IjMwNSIgcj0iOCIgZmlsbD0iIzE3MjY0MyIvPjxwYXRoIGQ9Ik0yNjggMzMycTMyIDQzIDY0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjY0MyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48dGV4dCB4PSI1MSIgeT0iNjg4IiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTM3IiBmaWxsPSIjZDZlZjY3Ij5SRVNUPC90ZXh0Pjwvc3ZnPg==","mood3":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNmZjY1MzMiPkEgTElUVExFIEJSRUFLICAgLyAgIDAzPC90ZXh0PjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMyMCIgcj0iMTk0IiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMzIwIiByPSIxMDAiIGZpbGw9IiNmZmNlMzAiLz48Y2lyY2xlIGN4PSIyNjUiIGN5PSIzMDUiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIzMDUiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMjY4IDMzMnEzMiA0MyA2NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzI2NDMiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHRleHQgeD0iNTEiIHk9IjY4OCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iIzE3MjY0MyI+UExBWTwvdGV4dD48L3N2Zz4=","tmood3":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNzYwIiB2aWV3Qm94PSIwIDAgNjAwIDc2MCI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjYwMCIgaGVpZ2h0PSI3NjAiIHJ4PSIwIiBmaWxsPSIjZmZiN2M0Ii8+PHRleHQgeD0iMzgiIHk9IjYxIiBmb250LWZhbWlseT0iQXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiNmZjY1MzMiPkEgTElUVExFIEJSRUFLICAgLyAgIDAzPC90ZXh0PjxjaXJjbGUgY3g9IjMwMCIgY3k9IjMyMCIgcj0iMTk0IiBmaWxsPSIjZmY2NTMzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iMzIwIiByPSIxMDAiIGZpbGw9IiNmZmNlMzAiLz48Y2lyY2xlIGN4PSIyNjUiIGN5PSIzMDUiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48Y2lyY2xlIGN4PSIzMzUiIGN5PSIzMDUiIHI9IjgiIGZpbGw9IiMxNzI2NDMiLz48cGF0aCBkPSJNMjY4IDMzMnEzMiA0MyA2NCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMxNzI2NDMiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHRleHQgeD0iNTEiIHk9IjY4OCIgZm9udC1mYW1pbHk9IkFyaWFsLEhlbHZldGljYSxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjEzNyIgZmlsbD0iIzE3MjY0MyI+UExBWTwvdGV4dD48L3N2Zz4="}}</script>
+<script>window.logErrors=[];window.onerror=function(m,u,l){window.logErrors.push(m+' @ '+l)}</script>
+<script>
+'use strict';
+const template="\u003c!DOCTYPE html\u003e\n\u003chtml lang=\"zh-CN\"\u003e\n\u003chead\u003e\n\u003cmeta charset=\"UTF-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"\u003e\n\u003ctitle\u003e__PAGE__\u003c/title\u003e\n\u003cmeta name=\"description\" content=\"__SUMMARY__\"\u003e\n\u003cmeta name=\"referrer\" content=\"no-referrer\"\u003e\n\u003clink rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M2 11q0-4 4-4h12l5 5h17q4 0 4 4v14q0 3-4 3H6q-4 0-4-4Z' fill='%23ffc735'/%3E%3Cpath d='M7 17h32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='23' cy='24' r='3.5' fill='%23232323'/%3E%3C/svg%3E\"\u003e\n\u003cstyle\u003e\n*{box-sizing:border-box}\nhtml,body{margin:0;height:100%;width:100%;color:#191a1e;font:15px/1.55 \"Helvetica Neue\",Arial,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;-webkit-font-smoothing:antialiased}\nhtml,body,#home{overflow:hidden}\nbody{background:#f5f5f7}\n[hidden]{display:none!important}\na,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;letter-spacing:inherit;border:0;padding:0;-webkit-tap-highlight-color:transparent}\na:focus-visible,button:focus-visible{outline:3px solid #3265d7;outline-offset:3px}\nbutton{touch-action:manipulation}\nsvg{vertical-align:middle}\n.defs{position:absolute;width:0;height:0}\n.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}\n.left{transform:rotate(180deg)}\nimg{display:block;max-width:100%}\n#home{isolation:isolate;position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;background:radial-gradient(ellipse at 51% 45%,#fff 6%,#fcfcfd 39%,#f1f2f7 82%,#eff0f5 100%);user-select:none;-webkit-user-select:none}\n.top,.brand,.mail,.right,.all,.guide,.guide\u003e*,#legend,#legend button,.toolbar,.pager,.toolbar button,.portfolio-link,.lightTop,.lightArrow,.chips,.advance,.work-top,.barrow,.indexActions,.project-refs,.label,.extraLink,.microhead,.credits{display:flex;align-items:center}\n.top{padding:clamp(18px,3.65vh,45px) 3.25vw 0;z-index:3;gap:23px;pointer-events:none}\n.top button,.top a{pointer-events:auto}\n.brand{gap:10px;line-height:1}\n.brand b{font-weight:850;font-size:23px;letter-spacing:-.035em}\n.brand strong,.rearstamp b,.ticket div{font-family:\"Arial Black\",\"Helvetica Neue\",Arial,sans-serif;font-weight:1000;letter-spacing:-.06em;transform:scaleX(1.38);-webkit-text-stroke:.035em}\n.brand strong{font-size:16.5px;transform-origin:left;margin-right:30px}\n.folder-mark{width:37px;height:25px;transform:rotate(-13deg);margin-right:-3px}\n.edition,.mono,.part,.smallcaps,.sheet-id,.serial{font:11px \"SFMono-Regular\",\"Menlo\",\"Consolas\",monospace;letter-spacing:.12em;color:#7c7e89}\n.edition{border-left:1px solid #d9d9e0;padding:3px 0 3px 20px;display:flex;gap:9px;align-items:center}\n.edition i,.ticket i{background:currentColor;display:inline-block;width:3px;height:3px;border-radius:50%}\n.right{margin-left:auto;gap:25px;font-size:13px;font-weight:500}\n.mail,.all{gap:8px}\n.all{padding:9px 16px;border-radius:26px;background:#ffffffd9;box-shadow:0 2px 9px #13163009,0 0 0 1px #2029440c}\n.all:hover,.guide #reset:hover,#legend button:hover{background:#fff;box-shadow:0 6px 13px #28304712,0 0 0 1px #14213b14;transform:translateY(-3px)}\n#desk{position:relative;isolation:isolate;flex:1 1 auto;min-height:0;cursor:grab;touch-action:none;overflow:visible}\n#desk.drag,#desk.drag *{cursor:grabbing!important}\n#desk.drag .leaf{transition:none}\n#desk.drag{user-select:none}\n#stack,#shadow{pointer-events:none;position:absolute;width:0;height:0;left:50%;top:50%}\n#shadow{height:84px;width:720px;margin-left:-360px;margin-top:-36px;background:radial-gradient(ellipse,#25315555, #3e49652a 43%,transparent 72%);filter:blur(16px);transform-origin:center;z-index:-1}\n.plane{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}\n#back{border-radius:27px 27px 22px 22px;background:linear-gradient(133deg,#fff 15%,#f8f9fc 64%,#e9ebf1);border:2px solid white;box-shadow:inset -6px -7px 15px #59678618,0 6px 17px #40445d1a,0 1px 4px #35395025;display:grid;place-content:center;pointer-events:auto}\n.rearstamp{transform:scaleX(-1);text-align:center;display:grid;place-content:center;color:#585b69}\n.rearstamp svg{width:78px;margin:0 auto;height:64px}\n.rearstamp b{font-size:32px}\n.rearstamp small{letter-spacing:.22em;font:12px monospace}\n#folds{position:absolute;top:-800px;left:-1000px;overflow:visible;pointer-events:none}\n.leaf{border-radius:16px 16px 12px 12px;position:absolute;background:var(--paper);box-shadow:0 0 2px #fff inset,0 2px 7px #25263a0b,0 -1px 3px #17182a09;border:1.3px solid #ffffff9c;pointer-events:auto;text-align:left;display:block;isolation:isolate}\n.leaf:before{content:\"\";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,#ffffff38,transparent 44%,#ffffff45);pointer-events:none}\n.leaf .tab{position:absolute;top:-41px;display:grid;height:41.8px;place-items:center;border-radius:11px 11px 0 0;width:81.3px;background:linear-gradient(175deg,#ffffff1c,transparent 61%,#00000006),var(--color);box-shadow:inset 0 1px 1.5px #ffffff8c,inset 0 -2px 4px #23193b10,0 -1px 2px #1c21360d;color:#1e2028;font-weight:700;font-size:16px;letter-spacing:.005em;pointer-events:auto}\n.leaf .tab:after{content:\"\";position:absolute;left:0;bottom:-4px;height:6px;width:100%;background:linear-gradient(to bottom,transparent,var(--paper));opacity:.23}\n.leaf .pagehead{position:absolute;left:24px;top:13px;right:25px;display:flex;align-items:center;justify-content:space-between;font-weight:750;font-size:23px;letter-spacing:-.02em}\n.sheet-id{font-size:13px;font-weight:500;color:#515462b5;letter-spacing:.14em}\n.thumbs{display:flex;position:absolute;gap:12px;top:61px;left:21px;right:21px;height:163px}\n.thumbs span{width:25%;height:100%;border-radius:6px;box-shadow:0 2px 5px #222c4314;padding:5px;background:#fff;overflow:hidden}\n.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:3px}\n.leaf[data-i=\"0\"] .thumbs{gap:13px;top:64px;left:28px;height:136px}\n.leaf[data-i=\"0\"] .thumbs span{width:127px;padding:6px}\n.leaf[data-i=\"0\"] .thumbs span:first-child{transform:rotate(-3.3deg)}\n.leaf[data-i=\"0\"] .thumbs span:nth-child(2){transform:rotate(.75deg)}\n.leaf[data-i=\"0\"] .thumbs span:last-child{transform:rotate(3deg)}\n.leaf[data-i=\"0\"] .thumbs span img{object-position:50% 30%}\n.leaf.active{box-shadow:0 8px 22px #474a6930,0 0 0 2px #fff}\n.leaf.active .tab{filter:saturate(1.2) brightness(1.03)}\n#pocket{pointer-events:auto;cursor:grab;border:1px solid #ffffffc9;border-top:1.7px solid white;border-radius:11px 11px 24px 24px;background:linear-gradient(to bottom,rgba(255,255,255,.22) 0%,rgba(255,255,255,.5) 24%,rgba(255,255,255,.87) 50%,rgba(252,252,254,.96) 85%,rgba(243,245,250,.98));box-shadow:inset 1.5px 2px 1px #ffffffb5,inset 2px -3px 6px #282d4f12,inset 0 -14px 16px #636b830c,0 4px 11px #242b460e,0 16px 35px -17px #373d563b;overflow:hidden;-webkit-backdrop-filter:blur(9px) saturate(.88);backdrop-filter:blur(9px) saturate(.88)}\n#pocket:before{content:\"\";position:absolute;inset:0;background:linear-gradient(145deg,#ffffff59,transparent 17%,#ffffff88 43%,transparent 45%,#ffffff22 70%,#e4e7f522);opacity:.66}\n.sheen{position:absolute;inset:0;background:linear-gradient(108deg,transparent 11%,#fff9 35%,transparent 61%);opacity:.4}\n.seam{position:absolute;bottom:6px;height:10px;left:12px;right:12px;border-radius:0 0 50% 50%;border-bottom:1px solid #fff9}\n.ticket{width:338px;height:107px;left:50%;top:59%;transform:translate(-50%,-50%);border-radius:5px;text-align:center;background:#ffffffdc;box-shadow:0 2px 4px #27375707,0 0 1.5px #31344f10;position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center}\n.ticket div{font-size:36px;line-height:1;transform:scaleX(1.65) scaleY(.86);letter-spacing:-.05em;color:#101115}\n.ticket b{font-size:14px;letter-spacing:.255em;line-height:1;margin:2px 0 9px}\n.ticket span{font-size:11px;letter-spacing:.21em;color:#696971;display:flex;gap:10px;align-items:center}\n#strap{pointer-events:none}\n#strap\u003ediv{position:absolute;top:35px;left:27px;width:3px;height:67px;background:linear-gradient(90deg,#c28a22,#ffe483 37%,#eca628);border-radius:80% 30% 66% 20%;box-shadow:1px 1px 2px #6f522522;transform-origin:top;transform:rotate(-19deg)}\n#fastener{position:absolute;left:0;top:0;width:53px;height:53px;pointer-events:auto;display:grid;place-items:center;background:linear-gradient(150deg,white 16%,#f8f9fa 52%,#e4e5e8 100%);border-radius:50%;border:1px solid #fff;box-shadow:inset 1px 2px 3px white,inset -2px -2px 5px #dfe2e8,0 5px 9px #161c3652,0 1px 3px #3b3d513b;transition:transform .22s}\n#fastener span{border-radius:100%;width:26px;height:26px;box-shadow:inset 0 1px 3px #a0a2b02c,0 1px 2px #fff,0 0 0 1px #e1e3ec99;background:linear-gradient(155deg,#eef0f4,#fff)}\n#fastener:before{content:'';position:absolute;inset:-13px;border-radius:99px}\n#fastener:hover,#fastener:focus-visible{transform:scale(1.11)}\n#fastener:active{transform:scale(.9)}\n#fastener:hover span{background:#ffe195}\nfooter{position:relative;z-index:3;flex-shrink:0;display:grid;gap:14px;justify-items:center;padding:0 20px max(4.3vh,env(safe-area-inset-bottom),22px)}\n.guide{font-size:13px;gap:13px;color:#565967;font-weight:500}\n.guide\u003e*{gap:6px}\n.guide .dot{display:inline-block;width:2.5px;height:2.5px;background:#9396a4;border-radius:50%}\n.guide #reset{padding:4px 11px;gap:4px;background:#ffffffdc;box-shadow:0 1px 3px #22254108;border-radius:22px;transition:.2s;font-size:12px}\n#legend{gap:9px;justify-content:center;flex-wrap:wrap}\n#legend button{padding:7px 13px;border-radius:32px;transition:.2s;line-height:1.35;font-size:13px;font-weight:530;gap:7px;color:#30313b;background:#ffffffeb;box-shadow:0 2px 8px #22283b06}\n#legend button:before,.label:before,#current:before{content:\"\";background:var(--color);display:inline-block;border-radius:4px;width:11px;height:11px;flex-shrink:0}\n#legend button.active{background:var(--paper);transform:translateY(-3px);box-shadow:0 0 0 1px var(--color)}\n/* The viewer uses the same paper and tab ink as its divider. */\n.overlay,#lightbox{position:fixed;inset:0;z-index:9;isolation:isolate}\n.overlay{display:grid;place-items:center;padding:clamp(15px,4vh,56px) 4vw;background:#2a304153;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s}\n#paper{display:flex;min-height:0;flex-direction:column;width:min(1180px,100%);height:100%;max-height:1150px;box-shadow:0 24px 65px #19223430,0 0 0 1px #fff8;border-radius:23px;overflow:hidden;background:#fff;position:relative;transform-origin:top left}\n.toolbar{padding:13px clamp(20px,3vw,54px);justify-content:space-between;font-size:14px;font-weight:560;background:var(--paper);border-bottom:1px solid #1818270b;flex-shrink:0;z-index:10}\n.toolbar button{gap:6px;justify-content:center}\n.toolbar .pager{gap:9px}\n.pager button,.lightTop button,.lightArrow{width:36px;height:36px;justify-content:center;border-radius:50%;background:#ffffffad;transition:.2s}\n.pager button:hover,.portfolio-link:hover,.advance:hover{background:#17181d;color:#fff}\n#close{background:#202126;color:#fff}\n#current{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:9px;align-items:center;font-weight:600}\n#scroll{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:silver transparent}\n#body{--pad:clamp(28px,4.3vw,68px);padding:0 var(--pad) 42px}\n.detail-title{background:linear-gradient(var(--paper) 0%,color-mix(in srgb,var(--paper) 37%,white) 100%);margin:0 calc(-1 * var(--pad));padding:clamp(25px,4.7vh,62px) var(--pad) clamp(23px,4.3vh,46px)}\nh1,h2,h3,p{margin:0}\n.detail-title h1{font-size:clamp(36px,4vw,60px);letter-spacing:-.045em;font-weight:820;line-height:1.21;margin-bottom:9px}\n.detail-title p{font-size:16px;color:#4e505b}\n.part{margin-bottom:13px;font-size:12px;letter-spacing:.15em;color:#555866}\n.project{padding:38px 0 42px;display:grid;gap:clamp(24px,3.1vw,50px);grid-template-columns:1fr minmax(0,1.65fr);border-bottom:1px solid #dbdce2;align-items:start}\n.detail-copy{padding-top:4px}\n.part,.smallcaps{text-transform:uppercase}\n.work-top{gap:11px;margin:0 0 17px;font-size:13px;line-height:1.7;font-weight:540;color:#535667}\n.work-top\u003espan{width:30px;height:27px;border-radius:6px;background:var(--paper);display:grid;place-items:center;font:600 13px Menlo,monospace;flex-shrink:0;color:#282a31}\n.project h2,.profile-copy h2{font-size:clamp(23px,2.35vw,35px);letter-spacing:-.035em;line-height:1.36;margin-bottom:15px;text-wrap:pretty}\n.detail-copy\u003ep,.profile-copy p{font-size:15px;color:#42434b;line-height:1.96;letter-spacing:.02em}\n.metric{margin-top:20px;display:flex;align-items:center;gap:9px;font-weight:670;font-size:15px;line-height:1.6}\n.metric:before{content:'';width:4px;height:16px;border-radius:5px;background:var(--color)}\n.note{margin:14px 0;color:#646570;font-size:13px;line-height:1.75}\n.project-refs{margin-top:22px;gap:8px;flex-wrap:wrap}\n.portfolio-link{border:1px solid #e3e4e9;gap:6px;justify-content:center;border-radius:24px;padding:8px 12px;line-height:1.3;font-size:13px;transition:.2s}\n.portfolio-link:first-child{background:#202024;color:#fff;border-color:#202024}\n.portfolio-link:first-child:hover{background:#383942;transform:translateY(-2px)}\n.portfolio-link .ico{font-size:12px}\n.gallery{position:relative;min-width:0}\n.display{min-height:190px;display:flex;align-items:center;position:relative;overflow:hidden;border-radius:15px;background:#f5f5f5;background:linear-gradient(125deg,color-mix(in srgb,var(--paper) 32%,#f8f8f9),#f0f1f4);justify-content:center;gap:12px;padding:20px}\n.big{display:flex;flex:1 1 0%;align-items:center;justify-content:center;min-width:0;position:relative;cursor:zoom-in}\n.big img{max-height:clamp(270px,50vh,560px);object-fit:contain;width:100%;filter:drop-shadow(0 4px 6px #2828340e);transition:transform .3s}\n.big:hover img{transform:translateY(-3px)}\n.gallery .zoom-ind{position:absolute;right:10px;bottom:10px;pointer-events:none;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;color:#21232c;background:#fffffff2;box-shadow:0 2px 7px #19233310}\n.filmstrip{margin-top:11px;display:flex;align-items:center;gap:9px;overflow-x:auto;padding:3px;scrollbar-width:thin}\n.filmstrip button{width:54px;height:51px;flex:none;border-radius:6px;padding:3px;overflow:hidden;background:#f5f5f7;transition:.15s;box-shadow:0 0 0 1px #e4e4ec}\n.filmstrip img{width:100%;height:100%;object-fit:contain;border-radius:4px}\n.filmstrip button.selected{box-shadow:0 0 0 2px #2c2c32;background:#fff}\n.legendline{font-size:12px;display:flex;gap:12px;justify-content:space-between;margin-top:9px;color:#747582;align-items:center}\n.legendline span:last-child{font:11px Menlo,monospace;letter-spacing:.055em}\n.textwork{grid-template-columns:1fr minmax(190px,auto);align-items:center;padding:31px 0}\n.textwork .project-refs{justify-content:end;margin:0;max-width:315px}\n.textwork h2{font-size:24px;margin-bottom:7px}\n.textwork .work-top{margin-bottom:8px}\n.textwork .metric{margin-top:12px}\n.draw{font-size:14px;display:flex;align-items:center;gap:7px;font-weight:650;padding:9px 15px;background:var(--paper);border-radius:40px;margin-top:16px}\n.draw:hover{background:var(--color)}\n.barrow{justify-content:space-between;gap:8px;padding-top:32px}\n.advance{border-radius:35px;background:var(--paper);gap:14px;padding:12px 17px;font-weight:600;font-size:14px;transition:.2s}\n.sheetlinks{margin:22px 0 0;display:flex;gap:8px;flex-wrap:wrap}\n.sheetlinks button{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;font-weight:500;background:#ffffffb3;border:1px solid #1d253313;border-radius:18px;padding:7px 12px;transition:.18s}\n.sheetlinks button:hover{color:#fff;background:#34343a}\n.sheetlinks .ico{width:14px;transform:rotate(90deg)}\n.profile{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:5%;align-items:center;padding-top:38px}\n.profile img{width:100%;max-height:286px;object-fit:contain}\n.profile-copy p+p{margin-top:13px}\n.profile-copy strong{font-weight:670}\n.contactline{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:550;margin-top:20px}\n.contactline a{border-bottom:1px solid #2d3036}\n.profileNav{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}\n.profileNav button{text-align:left;transition:transform .3s}\n.profileNav button:hover{transform:translateY(-5px)}\n.profileNav img{width:100%;height:155px;object-fit:cover;border-radius:10px;object-position:center 33%}\n.profileNav span{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:640;margin-top:10px}\n.indexActions{margin:25px 0 8px;gap:8px;flex-wrap:wrap}\n.indexActions button{padding:7px 15px;border-radius:35px;font-size:13px;font-weight:550;background:#f3f3f5}\n.indexActions button.on{background:#202024;color:white}\n.indexActions input{border:1px solid #dfe0e7;outline:none;font:inherit;font-size:14px;padding:10px 16px;min-width:160px;border-radius:99px;margin-left:auto;width:220px}\n.indexActions input:focus{border-color:#777}\n.indexnote{font-size:13px;margin:15px 0;color:#61626c;line-height:1.9}\n.record{display:grid;grid-template-columns:92px 1fr minmax(155px,28%);gap:12px;align-items:start;padding:19px 0;border-top:1px solid #e6e6ed}\n.record h3{font-size:17px;line-height:1.4;font-weight:680;letter-spacing:-.01em}\n.record small,.record p{display:block;line-height:1.6;color:#61626c;font-size:13px;margin-top:4px}\n.record .label{font-size:13px;padding-top:1px;gap:7px;color:#474751}\n.label:before{height:9px;width:9px;border-radius:50%}\n.record small{font-size:12px;color:#737581}\n.record .refs{display:flex;gap:7px 15px;flex-wrap:wrap;justify-content:flex-end}\n.extraLink{gap:4px;border-bottom:1px solid #b7b8c0;font-size:13px;font-weight:550}\n.extraLink:hover{color:#ab2f41;border-color:#ab2f41}\n.extraLink svg{width:13px}\n.empty{padding:42px 0;color:#626571}\n#lightbox{z-index:14;background:rgba(20,21,25,.964);color:#fff;display:grid;place-items:center}\n#lightCanvas{position:absolute;inset:0;overflow:hidden;cursor:zoom-in;touch-action:none}\n#lightCanvas img{user-select:none;-webkit-user-select:none;position:absolute;left:50%;top:50%;width:auto;max-width:none;max-height:none;transform-origin:center;touch-action:none;pointer-events:none}\n.lightTop{position:absolute;top:0;left:0;width:100%;padding:17px 3vw;gap:14px;background:linear-gradient(#16181ad9,transparent)}\n.lightTop strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.lightTop button,.lightArrow{flex-shrink:0;color:white;display:grid;place-items:center;background:#51525a9c}\n.lightTop button:hover,.lightArrow:hover{background:#777980}\n.lightArrow{width:46px;height:46px;position:absolute;top:50%;margin-top:-23px}\n#lightName{margin-right:auto}\n#lightCount{font:13px Menlo,monospace;white-space:nowrap}\n#lightPrev{left:2vw}\n#lightNext{right:2vw}\n#lightCaption{position:absolute;bottom:18px;font-size:13px;color:white;background:#20202499;padding:5px 13px;border-radius:24px;pointer-events:none}\n#strap\u003ediv{height:53px}\n#pocket .ticket div{font-size:33px;letter-spacing:-.045em;transform:scaleX(1.63) scaleY(.87);-webkit-text-stroke:0}\n\n@media(max-width:1020px) {\n  .edition{display:none}\n  #legend{gap:7px}\n  #legend button{font-size:12px;padding:7px 10px}\n  #body{--pad:29px}\n  .project{grid-template-columns:1fr 1.4fr;gap:22px}\n  .textwork{grid-template-columns:1fr minmax(190px,auto)}\n  .right{gap:13px}\n}\n\n@media(max-width:820px) {\n  .top{padding:24px 5vw 0}\n  .right .mail span{display:none}\n  .brand b{font-size:21px}\n  .brand strong{font-size:15px}\n  .folder-mark{width:33px}\n  #legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}\n  #legend button{justify-content:center;padding:8px 11px;font-size:13px}\n  .project{grid-template-columns:1fr;padding:27px 0;gap:20px}\n  .textwork .project-refs{justify-content:flex-start;max-width:none}\n  .textwork{gap:11px}\n  .profileNav img{height:113px}\n  .profile{align-items:start}\n  .record{grid-template-columns:1fr}\n  .record .refs{justify-content:flex-start}\n}\n\n@media(max-width:620px) {\n  .top{padding:max(23px,env(safe-area-inset-top)) 18px 0;gap:4px}\n  .brand{gap:7px}\n  .brand .folder-mark{width:30px}\n  .brand b{font-size:19px}\n  .brand strong{font-size:13px;margin-right:23px}\n  .right{gap:9px}\n  .all{font-size:12px;gap:5px;padding:8px 11px}\n  .right .mail{padding:4px}\n  .guide{font-size:12px;gap:8px}\n  .guide #reset{font-size:12px}\n  #legend{width:min(440px,100%);gap:8px 6px}\n  #legend button{font-size:clamp(11px,3.15vw,13px);padding:9px 2px;gap:5px;white-space:nowrap}\n  #legend button:before{height:9px;width:9px;border-radius:3px}\n  footer{padding:0 14px max(5vh,env(safe-area-inset-bottom),20px);gap:20px}\n  .overlay{padding:0}\n  #paper{border-radius:0;max-height:none}\n  .toolbar{padding:max(env(safe-area-inset-top),13px) 14px 12px;font-size:13px}\n  #return{gap:4px}\n  .pager{gap:5px!important}\n  .pager button{width:30px;height:30px}\n  #current{font-size:12px;left:46%;gap:6px}\n  #body{--pad:20px}\n  .detail-title{padding:26px var(--pad)}\n  .detail-title h1{font-size:32px;line-height:1.3}\n  .detail-title p{font-size:14px}\n  .part{font-size:11px;margin-bottom:10px}\n  .sheetlinks{gap:6px;margin:15px 0 0}\n  .sheetlinks button{font-size:12px;padding:6px 9px}\n  .project h2{font-size:23px}\n  .project p,.profile-copy p{font-size:14px}\n  .project-refs{margin-top:16px}\n  .metric{font-size:14px;margin-top:14px}\n  .display{min-height:130px;gap:7px;padding:12px}\n  .filmstrip button{width:44px;height:46px}\n  .profile{display:block;position:relative;padding-top:24px}\n  .profile\u003eimg{position:absolute;top:15px;right:0;width:68px;height:95px}\n  .profile-copy h2{font-size:21px;min-height:80px;width:calc(100% - 83px);display:flex;align-items:center}\n  .profileNav{gap:10px}\n  .profileNav img{height:93px}\n  .profileNav span{font-size:12px;gap:3px}\n  .contactline{font-size:13px;gap:10px}\n  .advance{font-size:13px;padding:10px 13px;gap:6px}\n  .barrow{padding:21px 0}\n  .indexActions{gap:6px}\n  .indexActions button{font-size:12px;padding:7px 11px}\n  .indexActions input{width:100%;margin-top:6px;font-size:16px}\n  .lightTop{padding:15px 13px;gap:8px}\n  .lightTop strong{font-size:13px}\n  .lightArrow{height:36px;width:36px;top:auto;bottom:15px}\n  #lightCaption{font-size:11px}\n  .lightTop button{height:33px;width:33px}\n}\n\n@media(max-height:540px) and (min-width:620px) {\n  .top{padding:8px 20px 0}\n  .top .edition{display:none}\n  .all{padding:5px 9px}\n  footer{padding:0 11px 8px;gap:5px}\n  .guide{font-size:12px}\n  #legend{display:flex;width:100%;gap:6px}\n  #legend button{font-size:11px;padding:5px 8px;gap:4px}\n}\n\n@media(prefers-reduced-motion:reduce) {\n  *{transition:none!important;animation:none!important}\n}\n.leaf.active .tab::before{content:'';position:absolute;inset:0 0 -36px}\n.guide .spreadTip{display:none}\n\n@media (min-width:695px) {\n  .spread .spreadTip{display:inline-flex}\n  .spread .guide #action{display:none}\n}\n.record .inside{background:#eaf1ff;color:#304d80;padding:5px 11px;border:0;border-radius:20px;white-space:nowrap}\n.record .inside:hover{color:#20385c;background:#d4e4ff}\n\n@media(max-width:380px) {\n  .toolbar{padding-left:10px;padding-right:10px}\n  .pager button{width:27px;height:27px}\n  .toolbar #current{font-size:11px;gap:4px}\n  .brand strong{margin-right:19px}\n  .right{gap:2px}\n}\n#stack.reverse .leaf .pagehead,#stack.reverse .leaf .thumbs,#stack.reverse .leaf .tab {transform:scaleX(-1)}\n#stack.reverse .leaf .thumbs img{opacity:.7}\n#stack.reverse .leaf .pagehead{opacity:.8}\n#stack.reverse .leaf .tab{filter:saturate(.74)}\nbody{color:var(--ink);font-family:var(--font)}\n#home{background:radial-gradient(ellipse at 51% 45%,white 6%,color-mix(in srgb,var(--canvas) 22%,white) 39%,var(--canvas) 86%)}\n#paper{background:var(--base)}\n#pocket{-webkit-backdrop-filter:blur(var(--fog)) saturate(.88);backdrop-filter:blur(var(--fog)) saturate(.88)}\n.detail-title h1{font-size:calc(clamp(36px,4vw,60px) * var(--heading))}\n.project h2,.profile-copy h2{font-size:calc(clamp(23px,2.35vw,35px) * var(--heading))}\n.textwork h2{font-size:calc(24px * var(--heading))}\n.project p,.profile-copy p{font-size:var(--body)}\n.project p,.project .metric,.project .note,.detail-title p,.indexnote,.record p,.record small{white-space:pre-line}\n.project,.record,.profile,.detail-title{overflow-wrap:anywhere}\n.record\u003e*,.project\u003e*{min-width:0}\n.record .refs{flex-wrap:wrap}\n.work-top\u003espan{flex-shrink:0}\n.big img{max-height:clamp(165px,var(--ih),830px)}\n.profile.no-face{grid-template-columns:100%}\n.profile.no-face h2{width:100%;min-height:0}\n.pagehead\u003espan{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.sheet-id{flex-shrink:0}\n.ticket span{max-width:94%;letter-spacing:.14em}\n.ticket div{white-space:nowrap}\n.ticket div,.ticket b,.ticket span{text-align:center}\n.leaf .tab{white-space:nowrap}\n.contactline\u003ea{word-break:break-all}\n.record .extraLink{overflow-wrap:anywhere}\n\n@media(min-width:821px) {\n  .project.place-left:not(.textwork){grid-template-columns:minmax(0,1.65fr) 1fr}\n  .project.place-left .gallery{grid-column:1;grid-row:1}\n  .project.place-left .detail-copy{grid-column:2}\n  .project.place-bottom:not(.textwork){grid-template-columns:100%}\n  .place-bottom .gallery{width:100%}\n}\n\n@media(max-width:620px) {\n  .detail-title h1{font-size:calc(32px * var(--heading))}\n  .project h2{font-size:calc(23px * var(--heading))}\n  .profile-copy h2{font-size:calc(21px * var(--heading))}\n  .project p,.profile-copy p{font-size:calc(var(--body) - 1px)}\n  .brand strong{max-width:20vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n  .guide{flex-wrap:wrap}\n  .guide #reset{max-width:90px}\n}\n\n\u003c/style\u003e\n\u003c/head\u003e\n\u003cbody\u003e\n\u003csvg class=\"defs\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"\u003e\u003cdefs\u003e\n\u003csymbol id=\"folder-mark\" viewBox=\"0 0 48 32\"\u003e\n  \u003cpath fill=\"currentColor\" d=\"M2 7q0-4 4-4h12l5 5h17q4 0 4 4v14q0 3-4 3H6q-4 0-4-4Z\"/\u003e\n  \u003cpath d=\"M7 13h32\" stroke=\"#fff\" stroke-width=\"2\"/\u003e\n  \u003ccircle cx=\"23\" cy=\"20\" r=\"3.5\" fill=\"#fff\"/\u003e\n\u003c/symbol\u003e\n\u003csymbol id=\"rot\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M8.4 8.3C3 9.2 1 12 3.5 14.1Q5 15.6 9 16.2M15 16.2C24 15.1 23.5 9.4 15 8.3M12 3v18m3-8 0 3.3 3 1.7\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"resetIcon\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M4 4v6h6M4.5 9a8 8 0 1 1 .4 7\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"list\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"arrow\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M4 12h16m-7-7 7 7-7 7\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"out\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 19 19 5M6 5h13v13\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"x\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"m5 5 14 14m-14 0L19 5\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"zoom\" viewBox=\"0 0 24 24\"\u003e\u003ccircle cx=\"10\" cy=\"10\" r=\"7.4\"/\u003e\u003cpath d=\"M16 16l5.5 5.5M6.8 10H13m-3-3v6\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"mail\" viewBox=\"0 0 24 24\"\u003e\u003crect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"3\"/\u003e\u003cpath d=\"m3 6 9 7 9-7\"/\u003e\u003c/symbol\u003e\n\u003csymbol id=\"snap\" viewBox=\"0 0 24 24\"\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"4\" fill=\"currentColor\" stroke=\"none\"/\u003e\u003c/symbol\u003e\n\u003c/defs\u003e\u003c/svg\u003e\n\u003cmain id=\"home\"\u003e\n \u003cheader class=\"top\"\u003e\u003cbutton class=\"brand\" data-page=\"0\" aria-label=\"个人介绍\"\u003e\u003csvg class=\"folder-mark\"\u003e\u003cuse href=\"#folder-mark\"/\u003e\u003c/svg\u003e\u003cb\u003e\u003c/b\u003e\u003cstrong\u003e\u003c/strong\u003e\u003c/button\u003e\u003cdiv class=\"edition\"\u003e\u003ci\u003e\u003c/i\u003e\u003c/div\u003e\n \u003cdiv class=\"right\"\u003e\u003ca class=\"mail\" href=\"mailto:\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#mail\"/\u003e\u003c/svg\u003e\u003cspan\u003e\u003c/span\u003e\u003c/a\u003e\u003cbutton class=\"all\" data-page=\"7\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#list\"/\u003e\u003c/svg\u003e作品索引\u003c/button\u003e\u003c/div\u003e\u003c/header\u003e\n \u003csection id=\"desk\" aria-label=\"风琴文件袋，可按住拖动旋转\"\u003e\n  \u003cdiv id=\"shadow\"\u003e\u003c/div\u003e\n  \u003cdiv id=\"stack\"\u003e\n   \u003cdiv class=\"plane back\" id=\"back\"\u003e\u003cdiv class=\"rearstamp\"\u003e\u003csvg\u003e\u003cuse href=\"#folder-mark\"/\u003e\u003c/svg\u003e\u003cb\u003e\u003c/b\u003e\u003csmall\u003e\u003c/small\u003e\u003c/div\u003e\u003c/div\u003e\n   \u003csvg id=\"folds\" viewBox=\"-1000 -800 2000 1600\" width=\"2000\" height=\"1600\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003c/svg\u003e\n   \u003cdiv id=\"pocket\" class=\"plane\"\u003e\u003cdiv class=\"sheen\"\u003e\u003c/div\u003e\u003cdiv class=\"snapshade\"\u003e\u003c/div\u003e\u003cdiv class=\"ticket\"\u003e\u003cdiv\u003e\u003c/div\u003e\u003cb\u003ePORTFOLIO\u003c/b\u003e\u003cspan\u003e\u003ci\u003e\u003c/i\u003e\u003c/span\u003e\u003c/div\u003e\u003cspan class=\"seam\"\u003e\u003c/span\u003e\u003c/div\u003e\n   \u003cdiv id=\"strap\" class=\"plane\"\u003e\u003cdiv\u003e\u003c/div\u003e\u003cbutton id=\"fastener\" aria-label=\"打开风琴文件袋\" aria-expanded=\"false\"\u003e\u003cspan\u003e\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e\n  \u003c/div\u003e\n \u003c/section\u003e\n \u003cfooter\u003e\u003cdiv class=\"guide\"\u003e\u003cspan class=\"move\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#rot\"/\u003e\u003c/svg\u003e拖动旋转\u003c/span\u003e\u003cspan class=\"dot\"\u003e\u003c/span\u003e\u003cspan class=\"spreadTip\"\u003e点击内页查看 · Esc 合上\u003c/span\u003e\u003cbutton id=\"action\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#snap\"/\u003e\u003c/svg\u003e\u003cspan\u003e点击按扣展开\u003c/span\u003e\u003c/button\u003e\u003cbutton id=\"reset\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#resetIcon\"/\u003e\u003c/svg\u003e复位\u003c/button\u003e\u003c/div\u003e\n \u003cnav id=\"legend\" aria-label=\"按分类浏览\"\u003e\u003c/nav\u003e\u003c/footer\u003e\n\u003c/main\u003e\n\u003csection id=\"reader\" class=\"overlay\" role=\"dialog\" aria-modal=\"true\" aria-label=\"作品详情\" hidden\u003e\n \u003cdiv id=\"paper\"\u003e\n  \u003cdiv class=\"toolbar\"\u003e\u003cbutton id=\"return\"\u003e\u003csvg class=\"ico left\"\u003e\u003cuse href=\"#arrow\"/\u003e\u003c/svg\u003e文件袋\u003c/button\u003e\u003cdiv id=\"current\"\u003e\u003c/div\u003e\u003cdiv class=\"pager\"\u003e\u003cbutton id=\"prev\" aria-label=\"上一分类\"\u003e\u003csvg class=\"ico left\"\u003e\u003cuse href=\"#arrow\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003cbutton id=\"next\" aria-label=\"下一分类\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#arrow\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003cbutton id=\"close\" aria-label=\"合上详情\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#x\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\n  \u003cdiv id=\"scroll\"\u003e\u003cdiv id=\"body\"\u003e\u003c/div\u003e\u003c/div\u003e\n \u003c/div\u003e\n\u003c/section\u003e\n\u003csection id=\"lightbox\" role=\"dialog\" aria-modal=\"true\" aria-label=\"查看大图\" hidden\u003e\n \u003cdiv id=\"lightCanvas\"\u003e\u003c/div\u003e\u003cdiv class=\"lightTop\"\u003e\u003cstrong id=\"lightName\"\u003e\u003c/strong\u003e\u003cspan id=\"lightCount\"\u003e\u003c/span\u003e\u003cbutton id=\"magnify\" aria-label=\"缩放图片\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#zoom\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003cbutton id=\"endZoom\" aria-label=\"关闭大图\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#x\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003c/div\u003e\n \u003cbutton class=\"lightArrow\" id=\"lightPrev\" aria-label=\"上一张\"\u003e\u003csvg class=\"ico left\"\u003e\u003cuse href=\"#arrow\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003cbutton class=\"lightArrow\" id=\"lightNext\" aria-label=\"下一张\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#arrow\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003cdiv id=\"lightCaption\"\u003e\u003c/div\u003e\n\u003c/section\u003e\n\u003cscript\u003ewindow.logErrors=[];window.onerror=function(m,u,l){window.logErrors.push(m+' @ '+l)};\u003c/script\u003e\n\u003cscript\u003econst DATA=__DATA__, ART=__ART__;\u003c/script\u003e\n\u003cscript\u003e\n'use strict';\nconst $ = (q)=\u003edocument.querySelector(q), $$ = (q)=\u003e[\n        ...document.querySelectorAll(q)\n    ];\nconst el = (tag, cl, root)=\u003e{\n    const n = document.createElement(tag);\n    n.className = cl;\n    if (root) root.appendChild(n);\n    return n;\n};\nconst icon = (id, cls = '')=\u003e'\u003csvg class=\"ico ' + cls + '\" aria-hidden=\"true\"\u003e\u003cuse href=\"#' + id + '\"/\u003e\u003c/svg\u003e', num = (x)=\u003eString(x).padStart(2, '0');\nconst esc = (x)=\u003eString(x).replace(/[\u0026\u003c\u003e\"']/g, (s)=\u003e({\n            '\u0026': '\u0026amp;',\n            '\u003c': '\u0026lt;',\n            '\u003e': '\u0026gt;',\n            '\"': '\u0026quot;',\n            \"'\": '\u0026#39;'\n        })[s]);\nconst pic = (k, alt = '', t = false)=\u003e'\u003cimg draggable=\"false\" src=\"' + esc(ART[(t ? 't' : '') + k]) + '\" alt=\"' + esc(alt) + '\"\u003e';\nconst desk = $('#desk'), stack = $('#stack'), back = $('#back'), pocket = $('#pocket'), fast = $('#fastener'), strap = $('#strap'), shade = $('#shadow'), paper = $('#paper'), reader = $('#reader'), scroller = $('#scroll'), viewer = $('#lightbox');\nconst cats = DATA.cats, info = DATA.info;\nlet reduce = info.motion === 'off' || info.motion !== 'on' \u0026\u0026 matchMedia('(prefers-reduced-motion:reduce)').matches;\nconst tint = (node, c)=\u003e{\n    node.style.setProperty('--color', c.color);\n    node.style.setProperty('--paper', c.paper);\n};\nlet active = -1, open = false, cur = -1, drag = null, blockClick = false, pose = 0, scale = 1, mobile = false, animId = 0, prevFrame = 0, hoverTimer = 0;\nlet yaw = info.rotate, pitch = info.tilt, roll = info.angle, goalYaw = yaw, goalPitch = pitch, vel = 0, rollGoal = roll, detailLock = false;\nlet lift = cats.map(()=\u003e0), leaves = [], labels = [];\ncats.forEach((c, i)=\u003e{\n    const leaf = el('button', 'plane leaf', stack);\n    tint(leaf, c);\n    leaf.dataset.i = i;\n    leaf.setAttribute('aria-label', '打开' + c.name);\n    leaf.innerHTML = '\u003cspan class=\"tab\" style=\"left:' + (7 + i * 87.25) + 'px\"\u003e' + esc(c.name) + '\u003c/span\u003e\u003cspan class=\"pagehead\"\u003e\u003cspan\u003e' + esc(c.title) + '\u003c/span\u003e\u003cspan class=\"sheet-id\"\u003e' + num(i + 1) + ' \u0026nbsp;/\u0026nbsp; ' + esc(c.en) + '\u003c/span\u003e\u003c/span\u003e\u003cspan class=\"thumbs\"\u003e' + c.cover.map((x)=\u003e'\u003cspan\u003e' + pic(x, '', true) + '\u003c/span\u003e').join('') + '\u003c/span\u003e';\n    const tag = el('button', '', $('#legend'));\n    tag.dataset.page = i;\n    tag.textContent = c.name;\n    tint(tag, c);\n    labels.push(tag);\n    leaves.push(leaf);\n    function on() {\n        if (!drag \u0026\u0026 cur \u003c 0) hover(i);\n    }\n    function off() {\n        if (!drag \u0026\u0026 cur \u003c 0) hover(-1);\n    }\n    for (const n of [\n        tag,\n        leaf\n    ]){\n        n.addEventListener('pointerenter', (e)=\u003e{\n            if (e.pointerType === 'mouse' \u0026\u0026 (open || n === tag)) on();\n        });\n        n.addEventListener('pointerleave', off);\n        n.onfocus = ()=\u003e{\n            if (n.matches(':focus-visible')) on();\n        };\n        n.onblur = off;\n    }\n    leaf.querySelector('.tab').onpointerenter = (e)=\u003e{\n        if (e.pointerType === 'mouse') on();\n    };\n    leaf.querySelector('.tab').onpointerleave = (e)=\u003e{\n        if (!open \u0026\u0026 !leaf.contains(e.relatedTarget)) off();\n    };\n    leaf.onclick = (e)=\u003e{\n        if (blockClick || drag) return;\n        if (open || e.target.closest('.tab') || active === i || e.detail === 0) visit(i);\n        else toggle(true);\n    };\n});\n$$('[data-page]').forEach((n)=\u003en.addEventListener('click', ()=\u003evisit(+n.dataset.page)));\nconst clamp = (a, b, c)=\u003eMath.min(c, Math.max(b, a)), rad = Math.PI / 180, mix = (a, b, t)=\u003ea + (b - a) * t;\n\nfunction hover(i) {\n    clearTimeout(hoverTimer);\n    function apply() {\n        if (active === i) return;\n        active = i;\n        leaves.forEach((n, j)=\u003e{\n            n.classList.toggle('active', i === j);\n            labels[j].classList.toggle('active', i === j);\n        });\n        kick();\n    }\n    if (i === -1) hoverTimer = setTimeout(apply, 76);\n    else apply();\n}\n\nfunction resize() {\n    mobile = innerWidth \u003c 690;\n    draw();\n}\n\nfunction draw() {\n    const w = desk.clientWidth, h = desk.clientHeight, p = pose;\n    let closedS = Math.min(w / (mobile ? 858 : 1455), h / 713, 1.12), opS = Math.min(w / (mobile ? 1080 : 1245), h / 881, 1.01);\n    scale = mix(closedS, opS, p) * info.scale / 100;\n    stack.style.transform = 'scale(' + scale + ')';\n    const A = yaw * rad, B = pitch * rad, C = roll * rad, cs = Math.cos(A), sn = Math.sin(A), ct = Math.cos(B), st = Math.sin(B), cr = Math.cos(C), sr = Math.sin(C), f = 2100;\n    const Y = mix(225, 209, p), centerY = mix(2, 31, p);\n    function camera(x, y, z) {\n        let x1 = x * cs + z * sn, z1 = z * cs - x * sn, y1 = y * ct + z1 * st, z2 = z1 * ct - y * st;\n        return [\n            x1 * cr - y1 * sr,\n            y1 * cr + x1 * sr + centerY,\n            z2\n        ];\n    }\n    function pos(o, x = 0, up = 0) {\n        return camera(x, Y - up * o.ca, o.z + up * o.sa);\n    }\n    function panel(z, a) {\n        return {\n            z,\n            sa: Math.sin(a * rad),\n            ca: Math.cos(a * rad)\n        };\n    }\n    function point(pt) {\n        const d = 1 - pt[2] / f;\n        return [\n            pt[0] / d,\n            pt[1] / d\n        ];\n    }\n    function stamp(n, o, W, H, up = H, idx = 1) {\n        const T = pos(o, -W * .5, up), U = pos(o, 1 - W * .5, up), V = pos(o, -W * .5, up - 1);\n        const m = [\n            U[0] - T[0],\n            U[1] - T[1],\n            0,\n            (T[2] - U[2]) / f,\n            V[0] - T[0],\n            V[1] - T[1],\n            0,\n            (T[2] - V[2]) / f,\n            0,\n            0,\n            1,\n            0,\n            T[0],\n            T[1],\n            0,\n            1 - T[2] / f\n        ];\n        n.style.width = W + 'px';\n        n.style.height = H + 'px';\n        n.style.transform = 'matrix3d(' + m.join(',') + ')';\n        n.style.zIndex = idx;\n    }\n    const front = cs \u003e= 0;\n    stack.classList.toggle('reverse', !front);\n    const spread = mix(25, 188, p);\n    const spine = panel(-spread - 8, -p * 31), face = panel(spread + 9, p * 47);\n    stamp(back, spine, 742, 456, 456, front ? 1 : 30);\n    stamp(pocket, face, 742, 323, 323, front ? 30 : 1);\n    back.querySelector('.rearstamp').style.opacity = front ? 0 : 1;\n    back.style.cursor = front ? 'grab' : 'pointer';\n    stamp(strap, face, 53, 110, 264, front ? 33 : 0);\n    strap.style.visibility = front ? 'visible' : 'hidden';\n    const fan = [\n        31,\n        24.2,\n        17.6,\n        11,\n        4,\n        -4,\n        -13,\n        -23\n    ];\n    const bounds = [\n        {\n            o: face,\n            top: 301\n        }\n    ];\n    leaves.forEach((n, i)=\u003e{\n        const a = panel(spread * (1 - 2 * i / 7), fan[i] * p);\n        const height = 426 + lift[i] * mix(27, 82 - i * 4, p);\n        stamp(n, a, 712, 426, height, front ? 21 - i : 5 + i);\n        n.style.pointerEvents = front ? 'auto' : 'none';\n        n.querySelector('.tab').style.pointerEvents = front ? 'auto' : 'none';\n        bounds.push({\n            o: a,\n            top: mix(319, 370, p)\n        });\n    });\n    bounds.push({\n        o: spine,\n        top: 380\n    });\n    const folds = $('#folds'), side = sn \u003c 0 ? 1 : -1;\n    folds.style.zIndex = front ? 25 : 24;\n    let paths = '';\n    const xyz = (b, x, fraction)=\u003epos(b.o, (x - (fraction ? 0 : 7)) * side, 13 + (b.top - 18) * fraction);\n    for(let i = 0; i \u003c bounds.length - 1; i++){\n        const a = bounds[i], b = bounds[i + 1], a0 = xyz(a, 366, 0), a1 = xyz(a, 366, 1), b0 = xyz(b, 366, 0), b1 = xyz(b, 366, 1);\n        const mid = (x, y)=\u003ex.map((v, k)=\u003e(v + y[k]) * .5 - (k === 0 ? side * mix(5, 21, p) : 0));\n        const m0 = mid(a0, b0), m1 = mid(a1, b1);\n        const poly = (q, color, opacity)=\u003e'\u003cpolygon points=\"' + q.map((a)=\u003epoint(a).map((x)=\u003ex.toFixed(2)).join(',')).join(' ') + '\" fill=\"' + color + '\" fill-opacity=\"' + opacity + '\" stroke=\"#ffffff\" stroke-opacity=\".82\" stroke-width=\".92\"/\u003e';\n        paths += poly([\n            a0,\n            m0,\n            m1,\n            a1\n        ], '#d1d6e1', .84) + poly([\n            m0,\n            b0,\n            b1,\n            m1\n        ], '#f4f5fa', .95);\n    }\n    folds.innerHTML = paths;\n    folds.style.opacity = clamp(0, Math.abs(sn) * 4, 1);\n    shade.style.transform = 'translateY(' + scale * mix(236, 265, p) + 'px) rotate(' + (roll - sn * 2) + 'deg) scale(' + scale * (.35 + .79 * Math.abs(cs) + p * .21) + ',' + scale * (1.0 + p * 2.65) + ')';\n    pocket.querySelector('.sheen').style.transform = 'translateX(' + sn * 44 + '%)';\n}\n\nfunction runFrame(fn) {\n    let done = false;\n    const fire = ()=\u003e{\n        if (!done) {\n            done = true;\n            fn(performance.now());\n        }\n    };\n    requestAnimationFrame(fire);\n    return setTimeout(fire, 48);\n}\n\nfunction kick() {\n    if (!animId) animId = runFrame(tick);\n}\n\nfunction tick(t) {\n    const dt = prevFrame ? clamp(.4, (t - prevFrame) / 16.67, 3) : 1;\n    prevFrame = t;\n    animId = 0;\n    let busy = false;\n    function toward(a, b, k = .123) {\n        const d = b - a;\n        if (reduce || Math.abs(d) \u003c .001) return b;\n        busy = true;\n        return a + d * (1 - Math.pow(1 - k, dt));\n    }\n    if (!drag \u0026\u0026 Math.abs(vel) \u003e .03) {\n        goalYaw += vel * dt;\n        vel *= Math.pow(.86, dt);\n        busy = true;\n    }\n    yaw = toward(yaw, goalYaw, drag ? .55 : .16);\n    pitch = toward(pitch, goalPitch, drag ? .55 : .12);\n    roll = toward(roll, rollGoal, .1);\n    pose = toward(pose, open ? 1 : 0, .104);\n    lift = lift.map((x, i)=\u003etoward(x, active === i ? 1 : 0, .195));\n    draw();\n    if (busy) kick();\n    else prevFrame = 0;\n}\n\nfunction homePose() {\n    vel = 0;\n    goalYaw = (open ? -15 : info.rotate) + Math.round((yaw + (open ? 15 : -info.rotate)) / 360) * 360;\n    goalPitch = open ? info.spread : info.tilt;\n    rollGoal = open ? 2.1 : info.angle;\n    kick();\n}\n\nfunction toggle(v = !open) {\n    open = v;\n    hover(-1);\n    homePose();\n    fast.setAttribute('aria-expanded', String(v));\n    fast.setAttribute('aria-label', v ? '合上风琴文件袋' : '打开风琴文件袋');\n    $('#action span').textContent = v ? info.close : info.snap;\n    $('#home').classList.toggle('spread', v);\n}\n\nfunction reset() {\n    toggle(false);\n}\nfast.onclick = ()=\u003e{\n    if (!blockClick) toggle();\n};\n$('#action').onclick = ()=\u003etoggle();\n$('#reset').onclick = reset;\nback.onclick = pocket.onclick = ()=\u003e{\n    if (!blockClick) toggle();\n};\ndesk.addEventListener('pointerdown', (e)=\u003e{\n    if (!e.isPrimary || e.button !== 0 || cur \u003e= 0) return;\n    blockClick = false;\n    drag = {\n        id: e.pointerId,\n        x: e.clientX,\n        y: e.clientY,\n        t: e.timeStamp,\n        u: goalYaw,\n        v: goalPitch,\n        last: e.clientX,\n        moved: false\n    };\n    vel = 0;\n});\nwindow.addEventListener('pointermove', (e)=\u003e{\n    if (!drag || drag.id !== e.pointerId) return;\n    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;\n    if (!drag.moved \u0026\u0026 dx * dx + dy * dy \u003c 25) return;\n    if (!drag.moved) {\n        try {\n            desk.setPointerCapture(e.pointerId);\n        } catch (_) {}\n        drag.moved = true;\n        blockClick = true;\n        desk.classList.add('drag');\n        hover(-1);\n    }\n    const speed = mobile ? .62 : .365;\n    goalYaw = drag.u + dx * speed;\n    goalPitch = clamp(open ? 8 : -47, drag.v + dy * speed * .68, open ? 49 : 56);\n    vel = clamp(-5.8, (e.clientX - drag.last) * speed * 15 / Math.max(9, e.timeStamp - drag.t), 5.8);\n    drag.last = e.clientX;\n    drag.t = e.timeStamp;\n    kick();\n});\n\nfunction up(e) {\n    if (!drag || e.pointerId !== drag.id) return;\n    if (e.timeStamp - drag.t \u003e 100) vel = 0;\n    drag = null;\n    desk.classList.remove('drag');\n    if (blockClick) setTimeout(()=\u003eblockClick = false, 130);\n    kick();\n}\nwindow.addEventListener('pointerup', up);\nwindow.addEventListener('pointercancel', up);\nwindow.addEventListener('resize', resize);\nwindow.addEventListener('blur', ()=\u003e{\n    drag = null;\n    blockClick = false;\n    desk.classList.remove('drag');\n});\n\n;\n\nfunction motion(node, frames, options) {\n    const tween = node.animate(frames, options);\n    const timer = setTimeout(()=\u003e{\n        if (tween.playState === 'running' || tween.pending) {\n            try {\n                tween.finish();\n            } catch (_) {\n                tween.cancel();\n            }\n        }\n    }, options.duration + 60);\n    const clear = ()=\u003eclearTimeout(timer);\n    tween.addEventListener('finish', clear, {\n        once: true\n    });\n    tween.addEventListener('cancel', clear, {\n        once: true\n    });\n    return tween;\n}\nlet lastFocus, lightWork = null, lightID = 0, lightState = {}, points = new Map(), finger = null, pinch = null;\nconst OS = ()=\u003ereduce ? 'instant' : 'smooth';\n\nfunction link(pair, cl = 'portfolio-link') {\n    return '\u003ca class=\"' + cl + '\" rel=\"noopener noreferrer\" target=\"_blank\" href=\"' + esc(pair[1]) + '\"\u003e' + esc(pair[0]) + icon('out') + '\u003c/a\u003e';\n}\n\nfunction links(aa) {\n    return aa.length ? '\u003cdiv class=\"project-refs\"\u003e' + aa.map((p)=\u003elink(p)).join('') + '\u003c/div\u003e' : '';\n}\n\nfunction textCore(q, t) {\n    let x = $(q);\n    if (!x) return;\n    let node = [\n        ...x.childNodes\n    ].find((n)=\u003en.nodeType === 3);\n    if (node) node.data = t;\n    else x.append(document.createTextNode(t));\n}\n\nfunction applyProfile(init = false) {\n    const r = document.documentElement.style;\n    for (const [key, v] of Object.entries({\n        ink: info.foreground,\n        canvas: info.canvas,\n        base: info.bg,\n        heading: info.headline / 100,\n        body: info.body + 'px',\n        fog: info.blur + 'px',\n        font: {\n            system: '\"Helvetica Neue\",Arial,\"PingFang SC\",\"Microsoft YaHei\",sans-serif',\n            serif: '\"Songti SC\",STSong,\"Noto Serif CJK SC\",serif',\n            round: '\"Yuanti SC\",\"YouYuan\",\"PingFang SC\",sans-serif'\n        }[info.font]\n    }))r.setProperty('--' + key, v);\n    document.title = info.name + ' · ' + info.tabTitle;\n    $('.brand b').textContent = info.name;\n    $('.brand strong').textContent = info.en;\n    $('.edition').innerHTML = esc(info.area) + '\u003ci\u003e\u003c/i\u003e' + esc(info.stamp) + ' ' + esc(info.years);\n    $('.mail').hidden = !info.mail;\n    $('.mail span').textContent = info.mail;\n    $('.mail').href = 'mailto:' + info.mail;\n    $('.rearstamp b').textContent = $('.ticket div').textContent = info.en;\n    $('.rearstamp small').textContent = info.area + '   •   ' + info.years;\n    $('.ticket div').style.fontSize = Math.min(33, 242 / Math.max(1, info.en.length)) + 'px';\n    $('.ticket b').textContent = info.stamp;\n    $('.ticket span').innerHTML = esc(info.name) + '\u003ci\u003e\u003c/i\u003e' + esc(info.subtitle);\n    textCore('.move', info.drag);\n    textCore('#reset', info.reset);\n    textCore('.all', cats[7].name);\n    textCore('#return', info.returnText);\n    $('.spreadTip').textContent = info.spreadMsg;\n    $('#action span').textContent = open ? info.close : info.snap;\n    leaves.forEach((leaf, i)=\u003e{\n        let c = cats[i];\n        leaf.setAttribute('aria-label', '打开' + c.name);\n        tint(leaf, c);\n        tint(labels[i], c);\n        labels[i].textContent = c.name;\n        const tab = leaf.querySelector('.tab');\n        tab.textContent = c.name;\n        tab.style.fontSize = Math.min(16, 73 / Math.max(1, c.name.length)) + 'px';\n        leaf.querySelector('.pagehead \u003e span').textContent = c.title;\n        leaf.querySelector('.sheet-id').textContent = num(i + 1) + '  /  ' + c.en;\n        if (!init) leaf.querySelector('.thumbs').innerHTML = c.cover.map((x)=\u003e'\u003cspan\u003e' + pic(x, '', true) + '\u003c/span\u003e').join('');\n    });\n}\n\nfunction bio() {\n    const pars = info.bio.split(/\\n+/).filter(Boolean).map((t)=\u003e'\u003cp\u003e' + esc(t).replace(/(@[\\u4e00-\\u9fa5a-z0-9_]+)/gi, '\u003cstrong\u003e$1\u003c/strong\u003e') + '\u003c/p\u003e').join('');\n    return '\u003cdiv class=\"profile' + (!info.avatar ? ' no-face' : '') + '\"\u003e\u003cdiv class=\"profile-copy\"\u003e\u003ch2\u003e' + esc(info.heading) + '\u003c/h2\u003e' + pars + '\u003cdiv class=\"contactline\"\u003e' + (info.mail ? '\u003ca href=\"mailto:' + esc(info.mail) + '\"\u003e' + esc(info.mail) + '\u003c/a\u003e' : '') + '\u003cspan\u003e' + esc(info.loc) + '\u003c/span\u003e\u003c/div\u003e\u003c/div\u003e' + (info.avatar ? pic(info.avatar, info.name) : '') + '\u003c/div\u003e\u003cdiv class=\"profileNav\"\u003e' + info.cards.map((a, j)=\u003e'\u003cbutton data-profile=\"' + j + '\"\u003e' + (a.image ? pic(a.image, a.label, true) : '') + '\u003cspan\u003e' + esc(a.label) + icon('arrow') + '\u003c/span\u003e\u003c/button\u003e').join('') + '\u003c/div\u003e';\n}\n$('#body').addEventListener('click', (e)=\u003e{\n    const b = e.target.closest('[data-profile]');\n    if (!b) return;\n    const card = info.cards[+b.dataset.profile];\n    if (!card) return;\n    switchTo(card.cat);\n    if (card.project \u003e 0) {\n        let row = $('#w' + card.project);\n        if (row) scroller.scrollTop = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top;\n    }\n});\n\nfunction gallery(el1, w, start = 0) {\n    const len = w.media.length, spread = w.spread \u003e 1, count = Math.min(w.spread || 1, len);\n    let ids = spread ? Array.from({\n        length: count\n    }, (_, i)=\u003e(i + start) % len) : [\n        start\n    ];\n    const cap = (i)=\u003ew.caps[i] || w.name;\n    el1.innerHTML = '\u003cdiv class=\"display\"\u003e' + ids.map((i)=\u003e'\u003cbutton class=\"big\" aria-label=\"放大查看' + esc(cap(i)) + '\" data-img=\"' + i + '\"\u003e' + pic(w.media[i], cap(i)) + '\u003c/button\u003e').join('') + '\u003cdiv class=\"zoom-ind\"\u003e' + icon('zoom') + '\u003c/div\u003e\u003c/div\u003e' + (len \u003e count ? '\u003cdiv class=\"filmstrip\"\u003e' + w.media.map((k, i)=\u003e'\u003cbutton class=\"' + (i === start ? 'selected' : '') + '\" data-small=\"' + i + '\" aria-label=\"查看第 ' + (i + 1) + ' 张，' + esc(cap(i)) + '\"\u003e' + pic(k, '', true) + '\u003c/button\u003e').join('') + '\u003c/div\u003e' : '') + '\u003cdiv class=\"legendline\"\u003e\u003cspan\u003e' + esc(count \u003e 1 ? ids.map(cap).join(' · ') : cap(start)) + '\u003c/span\u003e\u003cspan\u003e' + (len \u003e 1 ? count \u003e 1 ? '× ' + num(len) : num(start + 1) + ' / ' + num(len) : '') + '\u003c/span\u003e\u003c/div\u003e';\n    el1.dataset.start = start;\n    el1.querySelectorAll('[data-img]').forEach((b)=\u003eb.onclick = ()=\u003elight(w, +b.dataset.img));\n    el1.querySelectorAll('[data-small]').forEach((b)=\u003eb.onclick = ()=\u003e{\n            let k = +b.dataset.small;\n            gallery(el1, w, k);\n            let newb = el1.querySelector('[data-small=\"' + k + '\"]');\n            newb.focus({\n                preventScroll: true\n            });\n            const row = newb.parentElement;\n            row.scrollLeft = Math.max(0, newb.offsetLeft - row.clientWidth / 2);\n        });\n}\n\nfunction renderWorks(c) {\n    const root = $('#body');\n    if (c.works.length \u003e 1) {\n        const quick = el('div', 'sheetlinks', root.querySelector('.detail-title'));\n        c.works.forEach((w, i)=\u003e{\n            let q = el('button', '', quick);\n            q.innerHTML = esc(w.short || w.name) + icon('arrow');\n            q.onclick = ()=\u003e{\n                let a = $('#w' + i);\n                scroller.scrollTo({\n                    top: scroller.scrollTop + a.getBoundingClientRect().top - scroller.getBoundingClientRect().top,\n                    behavior: OS()\n                });\n            };\n        });\n    }\n    c.works.forEach((w, i)=\u003e{\n        let row = el('article', 'project' + (!w.media.length ? ' textwork' : ''), root);\n        row.id = 'w' + i;\n        row.dataset.wid = w.id;\n        row.classList.add('place-' + w.position);\n        row.style.setProperty('--ih', w.height + 'vh');\n        let inf = el('div', 'detail-copy', row);\n        inf.innerHTML = '\u003cdiv class=\"work-top\"\u003e\u003cspan\u003e' + num(i + 1) + '\u003c/span\u003e' + esc(w.role) + '\u003c/div\u003e\u003ch2\u003e' + esc(w.name) + '\u003c/h2\u003e' + (w.desc ? '\u003cp\u003e' + esc(w.desc) + '\u003c/p\u003e' : '') + (w.metric ? '\u003cdiv class=\"metric\"\u003e' + esc(w.metric) + '\u003c/div\u003e' : '') + (w.source ? '\u003cdiv class=\"note\"\u003e' + esc(w.source) + '\u003c/div\u003e' : '');\n        if (w.media.length) {\n            inf.insertAdjacentHTML('beforeend', links(w.links));\n            let g = el('div', 'gallery', row);\n            gallery(g, w);\n            if (w.special === 'draw' \u0026\u0026 w.media.length \u003e 1) {\n                let b = el('button', 'draw', inf);\n                b.innerHTML = icon('resetIcon') + esc(w.draw);\n                b.onclick = ()=\u003e{\n                    let next = (+g.dataset.start + 1 + Math.floor(Math.random() * (w.media.length - 1))) % w.media.length;\n                    gallery(g, w, next);\n                    if (g.animate \u0026\u0026 !reduce) motion(g, [\n                        {\n                            transform: 'translateY(6px) rotate(-2deg)',\n                            opacity: .45\n                        },\n                        {\n                            transform: 'translateY(-6px) rotate(1deg)'\n                        },\n                        {\n                            transform: 'none',\n                            opacity: 1\n                        }\n                    ], {\n                        duration: 395,\n                        easing: 'ease-out'\n                    });\n                    if (innerWidth \u003c 680) g.scrollIntoView({\n                        block: 'nearest',\n                        behavior: OS()\n                    });\n                };\n            }\n        } else row.insertAdjacentHTML('beforeend', links(w.links));\n    });\n}\n\nfunction renderIndex() {\n    const root = $('#body'), filters = info.indexFilters;\n    root.insertAdjacentHTML('beforeend', '\u003cdiv class=\"indexActions\"\u003e' + filters.map((s, i)=\u003e'\u003cbutton data-filter=\"' + i + '\" class=\"' + (!i ? 'on' : '') + '\"\u003e' + esc(s) + '\u003c/button\u003e').join('') + '\u003cinput type=\"search\" aria-label=\"搜索作品或分工\" placeholder=\"' + esc(info.search) + '\"\u003e\u003c/div\u003e\u003cp class=\"indexnote\"\u003e' + esc(info.indexes) + '　' + esc(info.signature) + '\u003cbr\u003e' + esc(info.instructions) + '\u003c/p\u003e\u003cdiv id=\"rows\"\u003e\u003c/div\u003e');\n    let activeFilter = 0;\n    const inp = $('.indexActions input');\n    function find() {\n        const values = inp.value.trim().toLowerCase();\n        const set = DATA.sources.filter((it)=\u003e(!activeFilter || it.platform === [\n                '',\n                '公众号',\n                '小红书',\n                '转载',\n                ''\n            ][activeFilter] || activeFilter === 4 \u0026\u0026 it.kind === '分享') \u0026\u0026 [\n                info.name,\n                it.platform === '小红书' ? info.signature : '',\n                it.platform,\n                it.name,\n                it.aliases,\n                it.role,\n                it.note,\n                it.project == null ? '' : cats[it.cat].works[it.project].name,\n                it.cat == null ? '故事分享' : cats[it.cat].name,\n                ...it.links.map((l)=\u003el[0])\n            ].join(' ').toLowerCase().includes(values));\n        const rows = $('#rows');\n        rows.innerHTML = set.length ? set.map((x)=\u003e'\u003carticle class=\"record\" data-sid=\"' + esc(x.id) + '\"\u003e\u003cdiv class=\"label\" style=\"--color:' + (x.platform === '公众号' ? '#3ac096' : x.platform === '小红书' ? '#f8646b' : '#9295ad') + '\"\u003e' + esc(x.platform) + '\u003c/div\u003e\u003cdiv\u003e\u003ch3\u003e' + esc(x.name) + '\u003c/h3\u003e\u003cp\u003e' + esc(x.role) + '\u003c/p\u003e\u003csmall\u003e' + esc(x.note) + (x.kind === '分享' ? ' · 故事分享' : '') + '\u003c/small\u003e\u003c/div\u003e\u003cdiv class=\"refs\"\u003e' + (x.project == null ? '' : '\u003cbutton class=\"extraLink inside\" data-target=\"' + x.cat + '-' + x.project + '\"\u003e' + esc(info.view) + icon('arrow') + '\u003c/button\u003e') + x.links.map((b)=\u003elink(b, 'extraLink')).join('') + '\u003c/div\u003e\u003c/article\u003e').join('') : '\u003cp class=\"empty\"\u003e' + esc(info.empty) + '\u003c/p\u003e';\n    }\n    $('#rows').onclick = (e)=\u003e{\n        const b = e.target.closest('[data-target]');\n        if (!b) return;\n        const [cat, work] = b.dataset.target.split('-').map(Number);\n        hover(cat);\n        paintPage(cat, false);\n        const row = $('#w' + work);\n        if (row) {\n            scroller.scrollTop = row.getBoundingClientRect().top - scroller.getBoundingClientRect().top;\n            row.tabIndex = -1;\n            row.focus({\n                preventScroll: true\n            });\n        }\n    };\n    inp.addEventListener('input', find);\n    $$('[data-filter]').forEach((b)=\u003eb.onclick = ()=\u003e{\n            activeFilter = Number(b.dataset.filter);\n            $$('[data-filter]').forEach((btn)=\u003ebtn.classList.toggle('on', b === btn));\n            find();\n        });\n    find();\n}\n\nfunction paintPage(i, animate) {\n    cur = i;\n    const c = cats[i];\n    tint(paper, c);\n    $('#current').textContent = num(i + 1) + '　' + c.name;\n    reader.setAttribute('aria-label', c.title);\n    const root = $('#body');\n    root.innerHTML = '\u003cdiv class=\"detail-title\"\u003e\u003cdiv class=\"part\"\u003e' + num(i + 1) + ' / ' + esc(c.en) + '\u003c/div\u003e\u003ch1\u003e' + esc(c.title) + '\u003c/h1\u003e\u003cp\u003e' + esc(c.desc) + '\u003c/p\u003e\u003c/div\u003e';\n    if (i === 0) root.insertAdjacentHTML('beforeend', bio());\n    else if (i === 7) renderIndex();\n    else renderWorks(c);\n    const f = el('div', 'barrow', root);\n    f.innerHTML = '\u003cbutton class=\"extraLink\" data-go=\"7\"\u003e' + (i === 7 ? esc(info.backTo) : esc(info.jumpIndex)) + '\u003c/button\u003e\u003cbutton class=\"advance\" data-go=\"' + (i + 1) % 8 + '\"\u003e' + (i === 7 ? esc(cats[0].name) : esc(info.next) + '　' + esc(cats[i + 1].name)) + icon('arrow') + '\u003c/button\u003e';\n    if (i === 7) {\n        f.firstChild.removeAttribute('data-go');\n        f.firstChild.onclick = leave;\n    }\n    root.querySelectorAll('[data-go]').forEach((b)=\u003eb.onclick = ()=\u003eswitchTo(+b.dataset.go));\n    scroller.scrollTop = 0;\n    if (animate \u0026\u0026 root.animate \u0026\u0026 !reduce) motion(root, [\n        {\n            opacity: .35,\n            transform: 'translateX(17px)'\n        },\n        {\n            opacity: 1,\n            transform: 'none'\n        }\n    ], {\n        duration: 265,\n        easing: 'ease-out'\n    });\n}\n\nfunction land(i, backward) {\n    if (reduce || !paper.animate) return null;\n    const box = leaves[i].getBoundingClientRect(), target = paper.getBoundingClientRect(), x = box.left - target.left, y = box.top - target.top, sx = clamp(.2, box.width / target.width, .96), sy = clamp(.15, box.height / target.height, .88);\n    const frames = [\n        {\n            transform: 'translate(' + x + 'px,' + y + 'px) scale(' + sx + ',' + sy + ') rotate(3deg)',\n            opacity: .18,\n            borderRadius: '24px',\n            offset: 0\n        },\n        {\n            transform: 'translate(' + x * .82 + 'px,' + (y * .67 - 105) + 'px) scale(' + Math.min(.93, sx + .13) + ',' + Math.max(.59, sy + .15) + ') rotate(-2.5deg)',\n            opacity: 1,\n            offset: .34\n        },\n        {\n            transform: 'translate(0,2px) scale(1.003)',\n            opacity: 1,\n            offset: .87\n        },\n        {\n            transform: 'none',\n            opacity: 1,\n            offset: 1\n        }\n    ];\n    return motion(paper, frames, {\n        duration: backward ? 350 : 580,\n        direction: backward ? 'reverse' : 'normal',\n        easing: 'cubic-bezier(.28,.72,.19,1)'\n    });\n}\n\nfunction visit(i) {\n    if (detailLock || cur \u003e= 0 || blockClick) return;\n    if (!open) toggle(true);\n    else homePose();\n    lastFocus = document.activeElement;\n    detailLock = true;\n    hover(i);\n    let wait = reduce ? 0 : pose \u003c .42 ? 385 : 125;\n    setTimeout(()=\u003e{\n        reader.hidden = false;\n        $('#home').setAttribute('inert', '');\n        paintPage(i, false);\n        if (!reduce \u0026\u0026 reader.animate) motion(reader, [\n            {\n                background: 'rgba(42,48,65,0)',\n                backdropFilter: 'blur(0)'\n            },\n            {\n                background: 'rgba(42,48,65,.32)',\n                backdropFilter: 'blur(14px)'\n            }\n        ], {\n            duration: 470\n        });\n        land(i, false);\n        $('#close').focus({\n            preventScroll: true\n        });\n        detailLock = false;\n    }, wait);\n}\n\nfunction switchTo(i) {\n    if (detailLock) return;\n    i = (i + 8) % 8;\n    hover(i);\n    paintPage(i, true);\n}\n\nfunction leave() {\n    if (!viewer.hidden) {\n        exitLight();\n        return;\n    }\n    if (cur \u003c 0 || detailLock) return;\n    detailLock = true;\n    paper.getAnimations \u0026\u0026 paper.getAnimations().forEach((x)=\u003ex.cancel());\n    let a = land(cur, true);\n    let closed = false;\n    function done() {\n        if (closed) return;\n        closed = true;\n        reader.hidden = true;\n        $('#home').removeAttribute('inert');\n        const idx = cur;\n        cur = -1;\n        $('#body').replaceChildren();\n        hover(-1);\n        detailLock = false;\n        if (lastFocus \u0026\u0026 lastFocus !== document.body \u0026\u0026 lastFocus.isConnected) lastFocus.focus({\n            preventScroll: true\n        });\n        else labels[idx].focus({\n            preventScroll: true\n        });\n    }\n    if (a) {\n        a.onfinish = done;\n        a.oncancel = done;\n        setTimeout(done, 450);\n        if (reader.animate) motion(reader, [\n            {\n                opacity: 1\n            },\n            {\n                opacity: 0\n            }\n        ], {\n            duration: 350\n        });\n    } else done();\n}\n$('#prev').onclick = ()=\u003eswitchTo(cur - 1);\n$('#next').onclick = ()=\u003eswitchTo(cur + 1);\n$('#return').onclick = $('#close').onclick = leave;\nreader.onclick = (e)=\u003e{\n    if (e.target === reader) leave();\n};\nconst cv = $('#lightCanvas');\nlet lightFocus;\n\nfunction light(work, id) {\n    lightFocus = document.activeElement;\n    lightWork = work;\n    viewer.hidden = false;\n    reader.setAttribute('inert', '');\n    $('#endZoom').focus({\n        preventScroll: true\n    });\n    loadLight(id);\n}\n\nfunction exitLight() {\n    viewer.hidden = true;\n    reader.removeAttribute('inert');\n    cv.replaceChildren();\n    lightWork = null;\n    points.clear();\n    finger = null;\n    pinch = null;\n    if (lightFocus) lightFocus.focus({\n        preventScroll: true\n    });\n}\n\nfunction loadLight(i) {\n    const a = lightWork.media;\n    lightID = (i + a.length) % a.length;\n    const note = lightWork.caps[lightID] || '';\n    $('#lightName').textContent = lightWork.name;\n    $('#lightCount').textContent = num(lightID + 1) + ' / ' + num(a.length);\n    $('#lightCaption').textContent = note || info.enlarge;\n    $('#lightCaption').hidden = false;\n    $('.lightArrow').hidden = $('#lightNext').hidden = a.length \u003c 2;\n    const image = new Image();\n    image.alt = note || lightWork.name;\n    image.draggable = false;\n    lightState = {\n        zoom: 1,\n        x: 0,\n        y: 0,\n        img: image\n    };\n    image.onload = ()=\u003e{\n        if (lightState.img === image) updateZoom();\n    };\n    cv.replaceChildren(image);\n    image.src = ART[a[lightID]];\n}\n\nfunction updateZoom() {\n    let s = lightState;\n    if (!s.img || !s.img.naturalWidth || !lightWork) return;\n    const W = innerWidth, H = innerHeight;\n    let r = Math.min((W - (W \u003c 620 ? 24 : 140)) / s.img.naturalWidth, (H - 139) / s.img.naturalHeight, Math.max(1, 880 / Math.max(s.img.naturalWidth, s.img.naturalHeight)));\n    s.w = s.img.naturalWidth * r;\n    s.h = s.img.naturalHeight * r;\n    s.zoom = clamp(1, s.zoom, 5);\n    const mx = Math.max(0, (s.w * s.zoom - W) / 2 + 20), my = Math.max(0, (s.h * s.zoom - H) / 2 + 68);\n    s.x = clamp(-mx, s.x, mx);\n    s.y = clamp(-my, s.y, my);\n    s.img.style.width = s.w + 'px';\n    s.img.style.height = s.h + 'px';\n    s.img.style.transform = 'translate(-50%,-50%) translate(' + s.x + 'px,' + s.y + 'px) scale(' + s.zoom + ')';\n    cv.style.cursor = s.zoom \u003e 1 ? 'grab' : 'zoom-in';\n    $('#magnify').style.background = s.zoom \u003e 1 ? '#fff6' : '';\n    $('#lightCaption').hidden = s.zoom \u003e 1;\n}\n\nfunction zoomAt(z, x = 0, y = 0) {\n    let s = lightState;\n    z = clamp(1, z, 5);\n    s.x = x - (x - s.x) * z / s.zoom;\n    s.y = y - (y - s.y) * z / s.zoom;\n    s.zoom = z;\n    updateZoom();\n}\n\nfunction magnify(x = 0, y = 0) {\n    zoomAt(lightState.zoom \u003e 1 ? 1 : 2.4, x, y);\n}\n$('#magnify').onclick = ()=\u003emagnify();\n$('#lightPrev').onclick = ()=\u003eloadLight(lightID - 1);\n$('#lightNext').onclick = ()=\u003eloadLight(lightID + 1);\n$('#endZoom').onclick = exitLight;\ncv.onwheel = (e)=\u003e{\n    e.preventDefault();\n    zoomAt(lightState.zoom * Math.exp(-.0022 * e.deltaY), e.clientX - innerWidth / 2, e.clientY - innerHeight / 2);\n};\ncv.onpointerdown = (e)=\u003e{\n    cv.setPointerCapture(e.pointerId);\n    points.set(e.pointerId, e);\n    finger = {\n        x: e.clientX,\n        y: e.clientY,\n        a: lightState.x,\n        b: lightState.y\n    };\n    if (points.size === 2) {\n        const [a, b] = [\n            ...points.values()\n        ];\n        pinch = {\n            d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY),\n            z: lightState.zoom\n        };\n    }\n};\ncv.onpointermove = (e)=\u003e{\n    if (!points.has(e.pointerId)) return;\n    points.set(e.pointerId, e);\n    if (points.size === 2 \u0026\u0026 pinch) {\n        const [a, b] = [\n            ...points.values()\n        ];\n        zoomAt(pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / Math.max(1, pinch.d));\n        return;\n    }\n    if (!finger || pinch || lightState.zoom === 1) return;\n    lightState.x = finger.a + e.clientX - finger.x;\n    lightState.y = finger.b + e.clientY - finger.y;\n    updateZoom();\n};\ncv.onpointerup = (e)=\u003e{\n    points.delete(e.pointerId);\n    if (!pinch \u0026\u0026 finger) {\n        const dx = e.clientX - finger.x, dy = e.clientY - finger.y;\n        if (Math.hypot(dx, dy) \u003c 8) magnify(e.clientX - innerWidth / 2, e.clientY - innerHeight / 2);\n        else if (lightState.zoom === 1 \u0026\u0026 Math.abs(dx) \u003e 55 \u0026\u0026 Math.abs(dx) \u003e Math.abs(dy)) loadLight(lightID + (dx \u003c 0 ? 1 : -1));\n    }\n    if (!points.size) {\n        pinch = null;\n        finger = null;\n    }\n};\ncv.onpointercancel = ()=\u003e{\n    points.clear();\n    pinch = null;\n    finger = null;\n};\nwindow.addEventListener('resize', updateZoom);\nwindow.addEventListener('keydown', (e)=\u003e{\n    if (e.key === 'Escape') {\n        if (!viewer.hidden) exitLight();\n        else if (cur \u003e= 0) leave();\n        else reset();\n        return;\n    }\n    if (e.key === 'Tab' \u0026\u0026 cur \u003e= 0) {\n        let container = viewer.hidden ? reader : viewer;\n        let fields = [\n            ...container.querySelectorAll('a,button,input')\n        ].filter((x)=\u003ex.getClientRects().length \u0026\u0026 !x.disabled), first = fields[0], last = fields[fields.length - 1];\n        if (e.shiftKey \u0026\u0026 document.activeElement === first) {\n            e.preventDefault();\n            last.focus();\n        } else if (!e.shiftKey \u0026\u0026 document.activeElement === last) {\n            e.preventDefault();\n            first.focus();\n        }\n    }\n    if (e.target.tagName === 'INPUT' || e.altKey || e.metaKey || e.ctrlKey) return;\n    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {\n        e.preventDefault();\n        const forward = e.key === 'ArrowRight' ? 1 : -1;\n        if (!viewer.hidden) loadLight(lightID + forward);\n        else if (cur \u003e= 0) switchTo(cur + forward);\n        else {\n            goalYaw += forward * 18;\n            kick();\n        }\n    } else if (!viewer.hidden \u0026\u0026 [\n        '+',\n        '=',\n        '-'\n    ].includes(e.key)) {\n        zoomAt(lightState.zoom * (e.key === '-' ? .75 : 1.35));\n    } else if (cur === -1 \u0026\u0026 /^[1-8]$/.test(e.key)) visit(+e.key - 1);\n    else if (cur === -1 \u0026\u0026 !e.target.closest('button,a') \u0026\u0026 (e.key === ' ' || e.key === 'Enter')) {\n        e.preventDefault();\n        toggle();\n    }\n});\napplyProfile(true);\nresize();\nif (document.fonts) document.fonts.ready.then(resize);\n\n\u003c/script\u003e\n\u003c!--EDIT_HOOK--\u003e\u003c/body\u003e\u003c/html\u003e\n", hook="(()=\u003e{\n    let selection, watching = false;\n    const styles = document.createElement('style');\n    document.head.append(styles);\n    styles.textContent = `\n html.editing :is(.brand,.ticket,.edition,.all,.mail,.project .detail-copy\u003e*,.detail-title\u003eh1,.detail-title\u003e.part,.detail-title\u003ep,.profile-copy\u003e*,.profile img,.profileNav button,.record,.indexnote,.display img,.legendline,.project-refs a,.sheetlinks button,.draw,.move,#reset):hover{cursor:pointer;outline:2px dashed #467ed7;outline-offset:3px;border-radius:4px}\n html.editing .edition{pointer-events:auto} html.editing .selectedProject{box-shadow:-4px 0 var(--color);padding-left:15px}\n html.editing [data-active-field]{background:#fff4c7;border-radius:4px}`;\n    function displayView(s, go, key) {\n        selection = s;\n        if (!viewer.hidden) exitLight();\n        const before = scroller.scrollTop;\n        const cover = s.mode === 'home' || s.mode === 'cat' \u0026\u0026 (s.tab === 1 || s.tab === 2);\n        function setPose(v) {\n            if (open !== v) toggle(v);\n            else homePose();\n            pose = v ? 1 : 0;\n            yaw = goalYaw;\n            pitch = goalPitch;\n            roll = rollGoal;\n            draw();\n        }\n        if (cover) {\n            reader.hidden = true;\n            $('#home').removeAttribute('inert');\n            cur = -1;\n            detailLock = false;\n            if (s.mode === 'cat') {\n                setPose(s.cat !== 0 || s.tab === 1);\n                hover(s.cat);\n            } else if (go || [\n                'rotate',\n                'tilt',\n                'angle',\n                'spread'\n            ].includes(key)) {\n                setPose(key === 'spread');\n                hover(-1);\n            } else draw();\n            return;\n        }\n        reader.hidden = false;\n        $('#home').setAttribute('inert', '');\n        detailLock = false;\n        paintPage(s.cat, false);\n        let active = s.mode === 'work' ? $$('[data-wid]').find((r)=\u003er.dataset.wid === s.key) : s.mode === 'source' ? $$('[data-sid]').find((r)=\u003er.dataset.sid === s.key) : null;\n        if (active) active.classList.add('selectedProject');\n        if (s.cat === 0 \u0026\u0026 s.tab === 3) active = $('.profileNav');\n        if (go \u0026\u0026 active) {\n            scroller.scrollTop = Math.max(0, active.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 14);\n        } else if (!go) scroller.scrollTop = before;\n        if (s.mode === 'work' \u0026\u0026 active \u0026\u0026 s.tab === 1 \u0026\u0026 s.focusImg \u003e 0) {\n            let g = active.querySelector('.gallery'), w = cats[s.cat].works.find((w)=\u003ew.id === s.key);\n            if (g \u0026\u0026 g.querySelector('[data-small=\"' + s.focusImg + '\"]')) {\n                gallery(g, w, s.focusImg);\n                const b = g.querySelector('.selected');\n                if (b) b.parentNode.scrollLeft = Math.max(0, b.offsetLeft - b.parentNode.clientWidth / 2);\n            }\n        }\n    }\n    window.applyStudio = (data, art, s, go, key, watch)=\u003e{\n        Object.assign(DATA, data);\n        cats.splice(0, cats.length, ...data.cats);\n        DATA.cats = cats;\n        Object.assign(info, data.info);\n        DATA.info = info;\n        Object.assign(ART, art);\n        watching = watch;\n        reduce = info.motion === 'off' || info.motion !== 'on' \u0026\u0026 matchMedia('(prefers-reduced-motion:reduce)').matches;\n        document.documentElement.classList.toggle('editing', !watch);\n        applyProfile();\n        resize();\n        if (watch) {\n            selection = s;\n            if (!viewer.hidden) exitLight();\n            reader.hidden = true;\n            $('#home').removeAttribute('inert');\n            cur = -1;\n            detailLock = false;\n            toggle(false);\n            pose = 0;\n            yaw = goalYaw;\n            pitch = goalPitch;\n            roll = rollGoal;\n            draw();\n            return;\n        }\n        displayView(s, go, key);\n    };\n    window.poseStudio = (v)=\u003e{\n        toggle(v);\n        hover(selection.cat || -1);\n    };\n    function pick(mode, cat, key, tab, focus) {\n        window.parent.studioPick(mode, cat, key, tab, focus);\n    }\n    document.addEventListener('click', (e)=\u003e{\n        if (watching || !viewer.hidden || blockClick) return;\n        const t = e.target.closest('button,a,article,.detail-title,.profile,.indexnote,.ticket,.edition,.move,.legendline,.spreadTip,.barrow,.indexActions') || e.target;\n        const target = e.target.closest('.leaf,[data-page]');\n        const halt = ()=\u003e{\n            e.preventDefault();\n            e.stopImmediatePropagation();\n        };\n        if (t.closest('.brand')) {\n            halt();\n            pick('home', 0, '', 0, e.target.closest('strong') ? 'en' : 'name');\n            return;\n        }\n        if (e.target === reader) {\n            halt();\n            pick('home', 0, '', 0);\n            return;\n        }\n        if (target) {\n            const i = Number(target.dataset.i ?? target.dataset.page);\n            halt();\n            if (e.target.closest('.thumbs img')) {\n                const list = [\n                    ...target.querySelectorAll('.thumbs img')\n                ];\n                pick('cat', i, '', 2, 'cover' + list.indexOf(e.target));\n            } else if (e.target.closest('.tab')) pick('cat', i, '', 1, 'name');\n            else pick('cat', i, '', 0, 'title');\n            return;\n        }\n        if (t.closest('.ticket,.edition,.mail,.rearstamp')) {\n            halt();\n            pick('home', 0, '', 0, t.closest('.mail') ? 'mail' : t.closest('.edition') ? 'area' : e.target.matches('.ticket span') ? 'subtitle' : e.target.matches('.ticket b') ? 'stamp' : 'en');\n            return;\n        }\n        if (t.closest('.move,.spreadTip')) {\n            halt();\n            pick('home', 0, '', 3, t.closest('.move') ? 'drag' : 'spreadMsg');\n            return;\n        }\n        if (t.closest('#return,#close')) {\n            halt();\n            pick('home', 0, '', 0);\n            return;\n        }\n        if (t.closest('#next,#prev')) {\n            halt();\n            pick('cat', (cur + (t.closest('#next') ? 1 : 7)) % 8, '', 0);\n            return;\n        }\n        if (t.closest('.profileNav')) {\n            halt();\n            pick('cat', 0, '', 3, 'card' + (t.closest('[data-profile]')?.dataset.profile || 0));\n            return;\n        }\n        if (t.closest('.profile')) {\n            halt();\n            pick('cat', 0, '', 0, e.target.closest('h2') ? 'heading' : e.target.closest('a') ? 'mail' : e.target.closest('.contactline') ? 'loc' : e.target.matches('img') ? 'avatar' : 'bio');\n            return;\n        }\n        if (t.closest('.sheetlinks')) {\n            let j = $$('.sheetlinks button').indexOf(t);\n            if (j \u003e= 0) {\n                halt();\n                pick('work', cur, cats[cur].works[j].id, 0, 'name');\n                return;\n            }\n        }\n        if (t.closest('.detail-title')) {\n            halt();\n            let isEn = e.target.closest('.part');\n            pick('cat', cur, '', isEn ? 1 : 0, isEn ? 'en' : e.target.closest('p') ? 'desc' : 'title');\n            return;\n        }\n        if (t.closest('.barrow')) {\n            halt();\n            let b = t.closest('button');\n            if (b?.dataset.go) pick('cat', +b.dataset.go, '', 0);\n            else pick('home', 0, '', 0);\n            return;\n        }\n        const rec = t.closest('[data-sid]');\n        if (rec) {\n            halt();\n            let l = e.target.closest('a');\n            pick('source', 7, rec.dataset.sid, l ? 1 : 0, l ? 'link' + [\n                ...rec.querySelectorAll('a')\n            ].indexOf(l) : e.target.matches('p') ? 'role' : e.target.matches('small') ? 'note' : 'name');\n            return;\n        }\n        if (t.closest('.indexnote')) {\n            halt();\n            pick('cat', 7, '', 0, 'instructions');\n            return;\n        }\n        const r = t.closest('[data-wid]');\n        if (!r) return;\n        halt();\n        let tab = 0, k = 'name', el = e.target;\n        if (el.closest('.gallery')) {\n            tab = 1;\n            k = 'cap' + (el.closest('[data-img]')?.dataset.img ?? el.closest('[data-small]')?.dataset.small ?? r.querySelector('.gallery').dataset.start);\n        } else if (el.closest('a')) {\n            tab = 2;\n            k = 'link' + [\n                ...r.querySelectorAll('a')\n            ].indexOf(el.closest('a'));\n        } else if (el.closest('.work-top')) k = 'role';\n        else if (el.closest('.metric')) k = 'metric';\n        else if (el.closest('.note')) k = 'source';\n        else if (el.closest('p')) k = 'desc';\n        else if (el.closest('.draw')) k = 'draw';\n        pick('work', cur, r.dataset.wid, tab, k);\n    }, true);\n    document.addEventListener('keydown', (e)=\u003e{\n        if ((e.metaKey || e.ctrlKey) \u0026\u0026 e.key.toLowerCase() === 's') {\n            e.preventDefault();\n            parent.saveDraft();\n            return;\n        }\n        if (watching \u0026\u0026 e.key === 'Escape' \u0026\u0026 cur \u003c 0 \u0026\u0026 !open) {\n            parent.endStudio();\n            return;\n        }\n        if (!watching \u0026\u0026 e.target.tagName !== 'INPUT' \u0026\u0026 [\n            'ArrowLeft',\n            'ArrowRight',\n            'Escape'\n        ].includes(e.key)) {\n            e.stopImmediatePropagation();\n            if (e.key === 'Escape') pick('home', 0, '', 0);\n            else pick('cat', (Math.max(0, cur) + (e.key === 'ArrowRight' ? 1 : 7)) % 8, '', 0);\n        }\n    }, true);\n})();\n";
+const $ = (id)=>document.getElementById(id), all = (q, el = document)=>[
+        ...el.querySelectorAll(q)
+    ], clone = (x)=>JSON.parse(JSON.stringify(x)), enc = (s)=>String(s ?? '').replace(/[&<>"']/g, (c)=>({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[c]), ico = (k)=>'<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#i-' + k + '"/></svg>', json = (x)=>JSON.stringify(x).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'), id = ()=>'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const shell = (()=>{
+    const node = $('payload'), payload = node.textContent;
+    node.textContent = '';
+    const raw = '<!doctype html>\n' + document.documentElement.outerHTML;
+    node.textContent = payload;
+    const start = raw.indexOf('>', raw.indexOf('id="payload"')) + 1;
+    return [
+        raw.slice(0, start),
+        raw.slice(start)
+    ];
+})();
+const baked = JSON.parse($('payload').textContent), assets = baked.art;
+let d = baked.data, sel = baked.sel || {
+    mode: 'home',
+    cat: 0,
+    tab: 0
+}, expanded = new Set([
+    1
+]), past = [], future = [], lastAction = '', lastTime = 0, dirty = false, inPreview = false, phone = false, frameReady = false, screen = 'main', alertTimer, uploading = 0, refreshTimer;
+const cats = ()=>d.cats, info = ()=>d.info, category = ()=>d.cats[sel.cat], isWork = ()=>sel.mode === 'work', object = ()=>isWork() ? category().works.find((w)=>w.id === sel.key) : sel.mode === 'source' ? d.sources.find((x)=>x.id === sel.key) : sel.mode === 'cat' ? category() : info();
+
+function locate(data, key) {
+    for(let c = 1; c <= 6; c++){
+        let i = data.cats[c].works.findIndex((w)=>w.id === key);
+        if (i >= 0) return {
+            cat: c,
+            project: i
+        };
+    }
+    return null;
+}
+const groups = ()=>d.cats.flatMap((c)=>c.works), str = (x)=>String(x ?? ''), n2 = (i)=>String(i).padStart(2, '0');
+const legal = (url)=>{
+    try {
+        return !!url && new URL(url).protocol === 'https:';
+    } catch (e) {
+        return false;
+    }
+};
+
+function previewData() {
+    const out = clone(d);
+    for (const x of out.sources){
+        const dest = locate(out, x.target);
+        x.cat = dest?.cat ?? (x.topic !== 'c0' ? Number(x.topic.slice(1)) : null);
+        x.project = dest?.project ?? null;
+    }
+    out.info.cards = out.info.cards.flatMap((x)=>{
+        let to = locate(out, x.key);
+        return to ? [
+            {
+                ...x,
+                ...to
+            }
+        ] : [];
+    });
+    for (const x of [
+        ...out.sources,
+        ...out.cats.flatMap((c)=>c.works)
+    ])x.links = x.links.filter((l)=>l[0].trim() && legal(l[1]));
+    return out;
+}
+
+function pickAssets(data) {
+    const bundle = {}, use = (x)=>{
+        if (x && assets[x]) {
+            bundle[x] = assets[x];
+            bundle['t' + x] = assets['t' + x] || assets[x];
+        }
+    };
+    use(data.info.avatar);
+    data.info.cards.forEach((c)=>use(c.image));
+    data.cats.forEach((c)=>{
+        c.cover.forEach(use);
+        c.works.forEach((w)=>w.media.forEach(use));
+    });
+    return bundle;
+}
+
+function setStatus(message, changed = false) {
+    $('status').textContent = message;
+    $('status').classList.toggle('changed', changed);
+}
+
+function liveStatus() {
+    setStatus('有修改未保存', true);
+    $('undo').disabled = !past.length;
+    $('redo').disabled = !future.length;
+}
+
+function remember(token = '') {
+    const now = Date.now();
+    if (!token || lastAction !== token || now - lastTime > 1450) {
+        past.push(clone({
+            d,
+            sel
+        }));
+        if (past.length > 75) past.shift();
+    }
+    lastTime = now;
+    lastAction = token;
+    future = [];
+    dirty = true;
+    liveStatus();
+}
+
+function rewind(redo) {
+    let from = redo ? future : past, to = redo ? past : future;
+    if (!from.length || uploading) return;
+    lastAction = '';
+    to.push(clone({
+        d,
+        sel
+    }));
+    let state = from.pop();
+    d = state.d;
+    sel = state.sel;
+    dirty = true;
+    expanded.add(sel.cat);
+    liveStatus();
+    render(true);
+    toast(redo ? '已重做' : '已撤销');
+}
+
+function toast(t) {
+    clearTimeout(alertTimer);
+    $('toast').hidden = false;
+    $('toast').textContent = t;
+    alertTimer = setTimeout(()=>$('toast').hidden = true, 3300);
+}
+
+function dialog(t, html) {
+    $('mask').hidden = false;
+    $('dialogTitle').textContent = t;
+    $('dialogBody').innerHTML = html;
+    $('dialogBody').scrollTop = 0;
+    $('dismiss').focus({
+        preventScroll: true
+    });
+}
+
+function dismiss() {
+    if (uploading) return;
+    $('mask').hidden = true;
+    $('dialogBody').replaceChildren();
+}
+
+function ask(title, desc, yes, fn) {
+    dialog(title, '<p>' + enc(desc) + '</p><div class="end"><button data-no>取消</button><button class="primary" data-yes>' + enc(yes) + '</button></div>');
+    document.querySelector('[data-yes]').onclick = ()=>{
+        dismiss();
+        fn();
+    };
+    document.querySelector('[data-no]').onclick = dismiss;
+}
+
+function setScreen(s) {
+    screen = s;
+    document.body.dataset.screen = s;
+    all('[data-screen]', $('mobilebar')).forEach((b)=>b.classList.toggle('active', b.dataset.screen === s));
+    fit();
+}
+
+function safeColor(v) {
+    return /^#[\da-f]{6}$/i.test(v) ? v : '#ffcf36';
+}
+
+function palette() {
+    const c = category();
+    document.documentElement.style.setProperty('--tone', safeColor(c.color));
+    document.documentElement.style.setProperty('--wash', safeColor(c.paper) + 'a8');
+    $('documentName').textContent = info().en;
+}
+
+function goto(mode, cat = 0, key = '', tab = 0, focus = null, fromFrame = false) {
+    if (inPreview) return;
+    lastAction = '';
+    sel = {
+        mode,
+        cat,
+        key,
+        tab
+    };
+    if (mode !== 'home') expanded.add(cat);
+    if (innerWidth <= 900) setScreen('panel');
+    render(!fromFrame, focus, fromFrame);
+}
+
+function rerender(go = false) {
+    let pos = $('inspector').scrollTop;
+    render(go);
+    $('inspector').scrollTop = pos;
+}
+
+function edit(fn, go = false) {
+    remember();
+    fn();
+    rerender(go);
+}
+
+function move(list, a, b) {
+    if (a === b || a < 0 || b < 0 || b >= list.length) return;
+    list.splice(b, 0, list.splice(a, 1)[0]);
+}
+
+function changeCategory(w, cat) {
+    if (cat === sel.cat) return;
+    remember();
+    let old = category();
+    old.works.splice(old.works.indexOf(w), 1);
+    d.cats[cat].works.push(w);
+    sel.cat = cat;
+    expanded.add(cat);
+    render(true);
+}
+
+function addWork(cat = 1) {
+    if (cat < 1 || cat > 6) cat = 1;
+    remember();
+    const w = {
+        id: id(),
+        name: '新作品',
+        role: '',
+        short: '',
+        desc: '',
+        metric: '',
+        source: '',
+        media: [],
+        caps: [],
+        links: [],
+        position: 'right',
+        height: 50,
+        spread: 1,
+        special: '',
+        draw: '抽一句回答'
+    };
+    d.cats[cat].works.push(w);
+    $('q').value = '';
+    goto('work', cat, w.id, 0, 'name');
+}
+
+function addSource(target = '') {
+    remember();
+    const w = groups().find((w)=>w.id === target), x = {
+        id: id(),
+        target,
+        topic: target ? 'c' + locate(d, target).cat : 'c0',
+        name: w ? w.name : '新发布记录',
+        role: w?.role || '',
+        platform: '小红书',
+        kind: '笔记',
+        note: '',
+        aliases: '',
+        links: w ? clone(w.links) : []
+    };
+    d.sources.push(x);
+    $('q').value = '';
+    goto('source', 7, x.id, 0, 'name');
+}
+
+function unlinkMedia(old, next = '') {
+    if (groups().some((w)=>w.media.includes(old))) return;
+    for (const c of cats())c.cover = c.cover.map((k)=>k === old ? next : k).filter(Boolean);
+    for (const card of info().cards){
+        if (old === card.image) card.image = next || groups().find((w)=>w.id === card.key)?.media[0] || '';
+    }
+}
+
+function removeWork(w) {
+    const refs = d.sources.filter((s)=>s.target === w.id);
+    ask('移除这组作品？', w.name + ' 将从展示页移除。' + (refs.length ? '关联的 ' + refs.length + ' 条署名记录会保留，可在「作品索引」中另行删除。' : '') + '可以撤销。', '移除作品', ()=>{
+        remember();
+        const c = category();
+        c.works.splice(c.works.indexOf(w), 1);
+        for (const r of refs){
+            r.target = '';
+            r.topic = c.id;
+        }
+        info().cards = info().cards.filter((x)=>x.key !== w.id);
+        for (const k of w.media)unlinkMedia(k);
+        goto('cat', sel.cat);
+    });
+}
+
+function turnWork(w, delta) {
+    const list = category().works, i = list.indexOf(w);
+    edit(()=>move(list, i, i + delta), true);
+}
+
+;
+const list = $('outline'), panel = $('inspector');
+let actions = [], bindings = [], navs = [];
+
+function cmd(label, fn, css = '', title = '', disable = false) {
+    let i = actions.push(fn) - 1;
+    return '<button type="button" class="' + css + '" data-cmd="' + i + '" ' + (title ? 'title="' + enc(title) + '" aria-label="' + enc(title) + '"' : '') + (disable ? ' disabled' : '') + '>' + label + '</button>';
+}
+
+function field(obj, key, label, opts = {}) {
+    const n = bindings.push({
+        obj,
+        key,
+        ...opts
+    }) - 1, v = obj[key] ?? '';
+    const params = ' data-bind="' + n + '" data-key="' + enc(opts.slug ?? key) + '" ' + (opts.limit ? 'maxlength="' + opts.limit + '" ' : '') + 'placeholder="' + enc(opts.ph || '') + '" ';
+    const op = (p)=>'<option ' + (String(p[0]) === String(v) ? 'selected ' : '') + 'value="' + enc(p[0]) + '">' + enc(p[1]) + '</option>';
+    let content = opts.choices ? '<select' + params + '>' + opts.choices.map(op).join('') + '</select>' : opts.rows ? '<textarea' + params + ' rows="' + opts.rows + '">' + enc(v) + '</textarea>' : opts.range ? '<input type="range" min="' + opts.range[0] + '" max="' + opts.range[1] + '" step="' + (opts.range[2] || 1) + '" value="' + enc(v) + '"' + params + '>' : '<input type="' + (opts.type || 'text') + '" value="' + enc(v) + '"' + params + '>';
+    return '<label class="field"><span>' + enc(label) + (opts.range ? '<output class="value">' + enc(v) + (opts.unit || '') + '</output>' : '') + '</span>' + content + (opts.tip ? '<small>' + enc(opts.tip) + '</small>' : '') + '</label>';
+}
+
+function head(label, side = '') {
+    return '<div class="minihead"><h3>' + enc(label) + '</h3>' + side + '</div>';
+}
+
+function pair(a, b) {
+    return '<div class="pair">' + a + b + '</div>';
+}
+
+function note(s) {
+    return '<p class="note">' + enc(s) + '</p>';
+}
+const cut = '<hr class="cut">';
+
+function order(i, n, fn) {
+    return '<div class="row">' + cmd('↑', ()=>fn(i - 1), 'soft', '上移', !i) + cmd('↓', ()=>fn(i + 1), 'soft', '下移', i === n - 1) + '</div>';
+}
+
+function image(k) {
+    return k && assets[k] ? '<img alt="" src="' + enc(assets['t' + k] || assets[k]) + '">' : '<span class="placeholder"></span>';
+}
+
+function zoom(k) {
+    if (k && assets[k]) dialog('查看图片', '<img class="photoView" alt="作品图片" src="' + enc(assets[k]) + '">');
+}
+
+function assignImage(k, label, replace, remove, uploadOnly = false) {
+    return '<div class="thumb">' + cmd(image(k), ()=>zoom(k), '', '放大查看') + '<div><b>' + enc(label) + '</b><div class="row">' + (uploadOnly ? '' : cmd('从图库选', ()=>chooseImage(replace), 'soft')) + cmd(k ? '换图' : '选择图片', ()=>upload((keys)=>replace(keys[0])), 'soft') + (remove ? cmd('移除', remove, 'warn') : '') + '</div></div></div>';
+}
+
+function chooseImage(callback) {
+    const entries = [], seen = new Set();
+    groups().forEach((w)=>w.media.forEach((k, j)=>{
+            if (!seen.has(k)) {
+                seen.add(k);
+                entries.push([
+                    k,
+                    w.caps[j] || w.name
+                ]);
+            }
+        }));
+    cats().forEach((c)=>c.cover.forEach((k)=>{
+            if (!seen.has(k)) {
+                seen.add(k);
+                entries.push([
+                    k,
+                    c.name
+                ]);
+            }
+        }));
+    dialog('选择一张作品图', '<input class="inputbox" id="findpic" type="search" placeholder="搜索项目名或图注"><div class="pickgrid">' + entries.map(([k, title], i)=>'<button title="' + enc(title) + '" data-pick="' + i + '">' + image(k) + '<small>' + enc(title) + '</small></button>').join('') + '</div><div class="end"><button id="local" class="primary">从电脑选择</button></div>');
+    const buttons = all('[data-pick]', $('dialogBody'));
+    buttons.forEach((b, i)=>b.onclick = ()=>{
+            dismiss();
+            callback(entries[i][0]);
+        });
+    $('findpic').oninput = (e)=>buttons.forEach((b)=>b.hidden = !b.title.toLowerCase().includes(e.target.value.toLowerCase().trim()));
+    $('local').onclick = ()=>{
+        dismiss();
+        upload((keys)=>callback(keys[0]));
+    };
+}
+
+function renderNav() {
+    navs = [];
+    const q = $('q').value.trim().toLowerCase();
+    const make = (fn, html, cls = '', title = '')=>'<button class="' + cls + '" title="' + enc(title) + '" data-nav="' + (navs.push(fn) - 1) + '">' + html + '</button>';
+    const row = (active, s, css = '', color = '')=>'<div class="navitem ' + (active ? 'active ' : '') + css + '" ' + (color ? 'style="--wash:' + safeColor(color) + 'b8"' : '') + '>' + s + '</div>';
+    const item = (x, cat, j)=>{
+        let key = x.id, mode = cat === 7 ? 'source' : 'work', img = x.media?.[0], intro = img ? image(img) : '<i class="blank">' + (cat === 7 ? n2(j + 1) : ico('link')) + '</i>';
+        return row(sel.key === key, make(()=>goto(mode, cat, key), intro + '<span>' + enc(x.name || '未命名') + '</span>', '', x.name), 'small', cats()[cat].paper);
+    };
+    let html = row(sel.mode === 'home', make(()=>goto('home'), ico('folder') + '<b>文件袋封面</b>')) + '<hr>', hits = 0;
+    cats().forEach((c, i)=>{
+        let items = i === 7 ? d.sources : c.works;
+        const visible = items.map((x, j)=>({
+                x,
+                j
+            })).filter(({ x })=>!q || [
+                x.name,
+                x.short,
+                x.desc,
+                x.role,
+                x.source,
+                x.metric,
+                x.note,
+                x.aliases,
+                x.platform,
+                x.caps?.join(' '),
+                c.name
+            ].join(' ').toLowerCase().includes(q));
+        if (q && !visible.length && ![
+            c.name,
+            c.title,
+            c.desc,
+            i === 0 ? info().bio : ''
+        ].join(' ').toLowerCase().includes(q)) return;
+        hits++;
+        let open = q || expanded.has(i);
+        html += row(sel.mode === 'cat' && sel.cat === i, make(()=>{
+            goto('cat', i);
+        }, '<span class="tag" style="background:' + safeColor(c.color) + '"></span><b>' + enc(c.name || '分类') + '</b>' + (i ? '<span class="num">' + items.length + '</span>' : '')) + (i && !q ? make(()=>{
+            if (open) expanded.delete(i);
+            else expanded.add(i);
+            renderNav();
+        }, ico('tri'), 'fold ' + (open ? 'down' : ''), open ? '折叠列表' : '展开列表') : ''), '', c.paper);
+        if (open && i) {
+            html += visible.map(({ x, j })=>item(x, i, j)).join('');
+            if (!q) html += make(()=>i === 7 ? addSource() : addWork(i), ico('plus') + (i === 7 ? '新增记录' : '新增作品'), 'new');
+        }
+    });
+    list.innerHTML = html + (hits ? '' : '<p class="note">未找到匹配内容</p>');
+    $('tally').innerHTML = '<span>' + groups().length + ' 组作品</span><span>' + d.sources.length + ' 条发布记录</span>';
+}
+
+function homeForm() {
+    let a = info(), f = (k, l, o)=>field(a, k, l, o);
+    if (!sel.tab) return pair(f('name', '姓名', {
+        limit: 8
+    }), f('en', '英文名', {
+        limit: 18
+    })) + f('mail', '联系邮箱', {
+        type: 'email',
+        ph: '不填则隐藏'
+    }) + f('subtitle', '袋身副标题', {
+        limit: 24
+    }) + pair(f('stamp', '袋身英文标题', {
+        limit: 20
+    }), f('years', '年份', {
+        limit: 14
+    })) + f('area', '页眉英文方向', {
+        limit: 32
+    }) + f('tabTitle', '浏览器标题') + cut + cmd(ico('pen') + '编辑个人简介', ()=>goto('cat', 0), 'border full') + cmd(ico('picture') + '更换封面露出的图片', ()=>goto('cat', 0, '', 2), 'full tiny');
+    if (sel.tab === 1) return f('font', '正文字体', {
+        choices: [
+            [
+                'system',
+                '系统黑体'
+            ],
+            [
+                'serif',
+                '宋体'
+            ],
+            [
+                'round',
+                '圆体'
+            ]
+        ]
+    }) + f('headline', '标题大小', {
+        range: [
+            78,
+            125
+        ],
+        unit: '%'
+    }) + f('body', '正文字号', {
+        range: [
+            13,
+            21
+        ],
+        unit: ' px'
+    }) + pair(f('foreground', '标题与界面文字', {
+        type: 'color'
+    }), f('bg', '详情页底色', {
+        type: 'color'
+    })) + pair(f('canvas', '首页背景', {
+        type: 'color'
+    }), f('blur', '磨砂程度', {
+        range: [
+            0,
+            20
+        ],
+        unit: ' px'
+    })) + cut + cmd('恢复默认样式', ()=>resetValues([
+            'font',
+            'headline',
+            'body',
+            'foreground',
+            'bg',
+            'canvas',
+            'blur'
+        ]), 'border full');
+    if (sel.tab === 2) return f('scale', '文件袋大小', {
+        range: [
+            72,
+            114
+        ],
+        unit: '%'
+    }) + f('rotate', '水平角度', {
+        range: [
+            -50,
+            50
+        ],
+        unit: '°'
+    }) + f('tilt', '俯仰角度', {
+        range: [
+            -25,
+            30
+        ],
+        unit: '°'
+    }) + f('angle', '整体倾斜', {
+        range: [
+            -10,
+            10,
+            .5
+        ],
+        unit: '°'
+    }) + f('spread', '展开视角', {
+        range: [
+            15,
+            48
+        ],
+        unit: '°'
+    }) + cmd('查看展开效果', ()=>showPose(true), 'soft full') + cut + f('motion', '动画设置', {
+        choices: [
+            [
+                'system',
+                '跟随系统'
+            ],
+            [
+                'on',
+                '开启动画'
+            ],
+            [
+                'off',
+                '减少动态效果'
+            ]
+        ]
+    }) + cmd('恢复默认角度与动画', ()=>resetValues([
+            'scale',
+            'rotate',
+            'tilt',
+            'angle',
+            'spread',
+            'motion'
+        ]), 'border full');
+    return head('文件袋操作') + pair(f('drag', '拖动提示'), f('snap', '展开提示')) + f('spreadMsg', '展开后的提示') + pair(f('close', '合上提示'), f('reset', '复位按钮')) + head('作品详情页') + pair(f('returnText', '返回按钮'), f('next', '翻页文字')) + f('jumpIndex', '索引入口') + f('backTo', '末页返回按钮') + f('enlarge', '大图缩放提示');
+}
+
+function resetValues(keys) {
+    let initial = defaults;
+    edit(()=>keys.forEach((k)=>info()[k] = initial[k]), true);
+}
+
+function catForm(c) {
+    const i = sel.cat, a = info(), first = i === 0, last = i === 7;
+    let f = (k, l, o)=>field(c, k, l, o);
+    if (sel.tab === 0 && first) return f('title', '个人页标题') + f('desc', '身份与方向') + field(a, 'heading', '一句话介绍', {
+        rows: 2
+    }) + field(a, 'bio', '个人简介', {
+        rows: 9,
+        tip: '按回车换段，昵称会自动加粗。'
+    }) + field(a, 'loc', '城市与机构') + field(a, 'mail', '联系邮箱', {
+        type: 'email'
+    }) + head('个人照片') + assignImage(a.avatar, '关于我头像', (k)=>edit(()=>a.avatar = k), a.avatar ? ()=>edit(()=>a.avatar = '') : null, true);
+    if (sel.tab === 0 && last) return f('title', '索引标题') + f('desc', '副标题') + field(a, 'signature', '署名与账号') + field(a, 'instructions', '索引说明', {
+        rows: 4
+    }) + field(a, 'indexes', '署名提示') + pair(field(a, 'search', '搜索框提示'), field(a, 'view', '跳转按钮')) + field(a, 'empty', '无结果提示') + cut + head('筛选按钮文字') + a.indexFilters.map((_, j)=>field(a.indexFilters, j, [
+            '全部',
+            '公众号',
+            '小红书',
+            '转载',
+            '故事分享'
+        ][j])).join('') + cmd('＋ 新增发布记录', ()=>addSource(), 'soft full');
+    if (sel.tab === 0) return f('title', '分类大标题') + f('desc', '分类导语', {
+        rows: 3
+    }) + head('项目顺序', cmd('＋ 新增', ()=>addWork(i), 'soft')) + c.works.map((x, j)=>'<div class="box"><div class="minihead">' + cmd(enc(x.name || '未命名'), ()=>goto('work', i, x.id), 'break') + order(j, c.works.length, (k)=>edit(()=>move(c.works, j, k))) + '</div></div>').join('');
+    if (sel.tab === 1) return f('name', '标签短名', {
+        limit: 5,
+        tip: '建议 2～4 个字，同时用于底部导航。'
+    }) + f('en', '分类英文名', {
+        limit: 34
+    }) + pair(f('color', '标签颜色', {
+        type: 'color'
+    }), f('paper', '内页颜色', {
+        type: 'color'
+    })) + cmd('查看文件袋展开效果', ()=>showPose(true), 'soft full') + cut + note('更改标签短名后，页内大标题仍可单独设置。');
+    if (sel.tab === 2) {
+        let limit = first ? 3 : 4;
+        return note(first ? '合上文件袋时，选中的图片会从袋口露出来。' : '这里的缩略图会在文件袋展开时出现。可以从其他分类选图。') + c.cover.map((k, j)=>'<div class="box">' + head('第 ' + (j + 1) + ' 张', order(j, c.cover.length, (m)=>edit(()=>move(c.cover, j, m)))) + assignImage(k, '内页缩略图', (x)=>edit(()=>c.cover[j] = x), ()=>edit(()=>c.cover.splice(j, 1))) + '</div>').join('') + (c.cover.length < limit ? cmd('＋ 添加缩略图', ()=>chooseImage((k)=>edit(()=>c.cover.push(k))), 'border full') : '') + cmd(first ? '合上查看' : '展开查看', ()=>showPose(!first), 'soft full');
+    }
+    if (first) return note('这些卡片出现在个人介绍下方，点击可直接进入相应项目。') + a.cards.map((x, j)=>'<div class="box">' + head('精选 ' + n2(j + 1), order(j, a.cards.length, (k)=>edit(()=>move(a.cards, j, k)))) + field(x, 'label', '卡片文字', {
+            slug: 'card' + j
+        }) + field(x, 'key', '点击跳转到', {
+            choices: workChoices(),
+            on: (v)=>{
+                const w = groups().find((t)=>t.id === v);
+                x.image = w.media[0] || '';
+                x.label = w.name;
+                rerender();
+            }
+        }) + assignImage(x.image, '卡片图片', (k)=>edit(()=>x.image = k), ()=>edit(()=>a.cards.splice(j, 1))) + '</div>').join('') + cmd('＋ 新增精选', ()=>{
+        let w = groups()[0];
+        if (w) edit(()=>a.cards.push({
+                key: w.id,
+                label: w.name,
+                image: w.media[0] || ''
+            }));
+    }, 'border full', '', !groups().length);
+}
+
+function workChoices() {
+    return d.cats.flatMap((c)=>c.works.map((w)=>[
+                w.id,
+                c.name + ' · ' + w.name
+            ]));
+}
+
+function linkForm(x) {
+    let html = x.links.map((l, j)=>'<div class="box">' + head('链接 ' + n2(j + 1), order(j, x.links.length, (k)=>edit(()=>move(x.links, j, k)))) + field(l, 0, '按钮文字', {
+            slug: 'label' + j
+        }) + field(l, 1, '目标网址', {
+            slug: 'link' + j,
+            rows: 3,
+            ph: 'https://…',
+            url: true
+        }) + '<div class="end">' + cmd('移除', ()=>edit(()=>x.links.splice(j, 1)), 'warn') + cmd('打开链接 ↗', ()=>legal(l[1]) ? window.open(l[1], '_blank', 'noopener,noreferrer') : toast('请填写完整的 https 网址'), 'soft') + '</div></div>').join('');
+    return html + cmd('＋ 添加链接', ()=>{
+        edit(()=>x.links.push([
+                '查看原作',
+                ''
+            ]));
+        focusField('link' + (x.links.length - 1));
+    }, 'border full') + '<p class="muted">相同的原作网址会一并更新。移除按钮只影响当前页面。</p>';
+}
+
+function workForm(w) {
+    const works = category().works, j = works.indexOf(w), f = (k, l, o)=>field(w, k, l, o);
+    if (!sel.tab) return f('name', '作品标题') + f('role', '身份与个人分工') + f('desc', '作品说明', {
+        rows: 6,
+        ph: '写下这组作品的设计思路和细节'
+    }) + f('metric', '数据或亮点', {
+        rows: 2,
+        ph: '可选，如浏览量、尺寸、奖项'
+    }) + f('source', '补充说明与合作署名', {
+        rows: 2,
+        ph: '可选'
+    }) + f('short', '页首快捷入口的短标题', {
+        ph: '默认跟随作品标题'
+    }) + (w.special === 'draw' ? f('draw', '抽取按钮文字') : '') + cut + head('作品位置', order(j, works.length, (k)=>turnWork(w, k - j))) + field({
+        cat: sel.cat
+    }, 'cat', '所属分类', {
+        choices: cats().slice(1, 7).map((c, k)=>[
+                k + 1,
+                c.name
+            ]),
+        special: (v)=>changeCategory(w, Number(v))
+    }) + cmd('移除作品', ()=>removeWork(w), 'warn border full');
+    if (sel.tab === 1) return '<div class="row">' + cmd(ico('plus') + '添加图片', ()=>upload((keys)=>edit(()=>{
+                w.media.push(...keys);
+                keys.forEach(()=>w.caps.push(''));
+            }), true), 'soft full') + '</div><p class="muted">可多选或拖入 JPG、PNG、WebP。第一张为首图。图片内的文字请在原稿修改后换图。</p>' + w.media.map((k, m)=>'<div class="box" id="media' + m + '">' + head(n2(m + 1) + (m === 0 ? '　首图' : ''), order(m, w.media.length, (n)=>edit(()=>{
+                move(w.media, m, n);
+                move(w.caps, m, n);
+            }))) + assignImage(k, '图片 ' + (m + 1), (next)=>edit(()=>{
+                w.media[m] = next;
+                unlinkMedia(k, next);
+            }), ()=>edit(()=>{
+                w.media.splice(m, 1);
+                w.caps.splice(m, 1);
+                unlinkMedia(k, w.media[0]);
+            })) + field(w.caps, m, '图片说明', {
+            slug: 'cap' + m,
+            ph: '默认显示项目名'
+        }) + '</div>').join('') + note('替换或移除项目图片时，会同步更新引用这张图的封面和个人页。图内已经画好的字需要换图修改。');
+    if (sel.tab === 2) return linkForm(w) + cut + head('关联的发布记录') + d.sources.filter((x)=>x.target === w.id).map((x)=>cmd(enc(x.name) + ' ↗', ()=>goto('source', 7, x.id), 'soft break')).join('') + cmd('＋ 从作品生成署名记录', ()=>addSource(w.id), 'full tiny');
+    if (sel.tab === 3) return f('position', '图片位置', {
+        choices: [
+            [
+                'right',
+                '文字在左，图片在右'
+            ],
+            [
+                'left',
+                '图片在左，文字在右'
+            ],
+            [
+                'bottom',
+                '文字在上，图片在下'
+            ]
+        ]
+    }) + f('spread', '图片展示方式', {
+        choices: [
+            [
+                1,
+                '单张大图'
+            ],
+            [
+                2,
+                '两张并排'
+            ],
+            [
+                3,
+                '三张并排'
+            ]
+        ],
+        number: true
+    }) + f('height', '图片最大高度', {
+        range: [
+            25,
+            85
+        ],
+        unit: '%'
+    }) + f('special', '互动方式', {
+        choices: [
+            [
+                '',
+                '普通画廊'
+            ],
+            [
+                'draw',
+                '随机抽一张'
+            ]
+        ]
+    }) + f('draw', '随机抽取按钮文字') + note('手机上会自动改为上下排版。随机抽取需要至少两张图片。');
+}
+
+function sourceForm(x) {
+    let f = (k, l, o)=>field(x, k, l, o), j = d.sources.indexOf(x);
+    if (sel.tab === 1) return linkForm(x);
+    return f('name', '发布标题') + f('role', '署名与分工', {
+        rows: 2
+    }) + pair(f('platform', '发布平台', {
+        choices: [
+            '公众号',
+            '小红书',
+            '转载',
+            '视频号',
+            '微博',
+            '其他'
+        ].map((x)=>[
+                x,
+                x
+            ])
+    }), f('kind', '内容类别', {
+        choices: [
+            '文图',
+            '分享',
+            '作品',
+            '笔记',
+            '视频'
+        ].map((x)=>[
+                x,
+                x
+            ])
+    })) + f('note', '出处说明', {
+        rows: 2
+    }) + f('target', '「看作品」跳转到', {
+        choices: [
+            [
+                '',
+                '仅保留外部链接'
+            ],
+            ...workChoices()
+        ]
+    }) + f('aliases', '搜索关键词', {
+        ph: '可选'
+    }) + cut + head('调整记录顺序', order(j, d.sources.length, (k)=>edit(()=>move(d.sources, j, k), true))) + cmd('移除本条记录', ()=>ask('移除发布记录？', '作品详情和其中的链接将保留。', '移除记录', ()=>{
+            remember();
+            d.sources.splice(j, 1);
+            goto('cat', 7);
+        }), 'border warn full');
+}
+
+function focusField(key) {
+    if (!key) return;
+    if (key.startsWith('cover')) {
+        panel.querySelectorAll('.box')[+key.slice(5)]?.scrollIntoView({
+            block: 'nearest'
+        });
+        return;
+    }
+    if (key === 'avatar') {
+        panel.querySelector('.thumb')?.scrollIntoView({
+            block: 'nearest'
+        });
+        return;
+    }
+    if (key.startsWith('cap')) document.getElementById('media' + key.slice(3))?.scrollIntoView({
+        block: 'nearest'
+    });
+    let x = all('[data-bind]', panel).find((n)=>n.dataset.key === key);
+    if (!x) return;
+    x.focus({
+        preventScroll: true
+    });
+    x.scrollIntoView({
+        block: 'nearest'
+    });
+    if ((x.type === 'text' || x.tagName === 'TEXTAREA') && x.select) x.select();
+}
+
+function render(go, focus, fromFrame = false) {
+    actions = [];
+    bindings = [];
+    palette();
+    renderNav();
+    const { mode, cat, key, tab } = sel, c = category(), x = object();
+    if (!x) {
+        goto('home');
+        return;
+    }
+    let title = {
+        home: '文件袋封面',
+        cat: c.name,
+        work: '作品详情',
+        source: '发布记录'
+    }[mode];
+    let trail = mode === 'home' ? '封面' : c.name;
+    $('trail').innerHTML = '<span>' + enc(trail) + '</span>' + ([
+        'source',
+        'work'
+    ].includes(mode) ? ico('tri') + '<span>' + enc(x.name) + '</span>' : '');
+    $('panelTitle').innerHTML = ico({
+        home: 'folder',
+        work: 'pen',
+        cat: 'layers',
+        source: 'link'
+    }[mode]) + '<span>' + enc(title) + '</span>' + (mode === 'work' ? '<span class="scope">' + n2(c.works.indexOf(x) + 1) + ' / ' + n2(c.works.length) + '</span>' : '');
+    let tabs = mode === 'home' ? [
+        '封面文字',
+        '全局样式',
+        '旋转动效',
+        '按钮提示'
+    ] : mode === 'work' ? [
+        '文案',
+        '图片 ' + x.media.length,
+        '链接 ' + x.links.length,
+        '排版'
+    ] : mode === 'source' ? [
+        '文案与分工',
+        '链接 ' + x.links.length
+    ] : [
+        cat === 0 ? '个人介绍' : cat === 7 ? '索引文案' : '内容与顺序',
+        '标签配色',
+        '封面图',
+        ...cat === 0 ? [
+            '精选卡片'
+        ] : []
+    ];
+    $('tabs').innerHTML = tabs.map((t, j)=>'<button data-tab="' + j + '" class="' + (tab === j ? 'active' : '') + '">' + t + '</button>').join('');
+    panel.innerHTML = mode === 'home' ? homeForm() : mode === 'cat' ? catForm(c) : mode === 'work' ? workForm(x) : sourceForm(x);
+    panel.scrollTop = 0;
+    if (go) {
+        let a = list.querySelector('.active');
+        if (a) a.scrollIntoView({
+            block: 'nearest'
+        });
+    }
+    if (!fromFrame) update(go);
+    focusField(focus);
+}
+$('tabs').onclick = (e)=>{
+    const t = e.target.closest('[data-tab]');
+    if (t) {
+        sel.tab = +t.dataset.tab;
+        lastAction = '';
+        render(true);
+    }
+};
+panel.onclick = (e)=>{
+    const t = e.target.closest('[data-cmd]');
+    if (t && !t.disabled) actions[+t.dataset.cmd]?.();
+};
+list.onclick = (e)=>{
+    const t = e.target.closest('[data-nav]');
+    if (t) navs[+t.dataset.nav]?.();
+};
+$('q').oninput = renderNav;
+panel.addEventListener('input', (e)=>{
+    const el = e.target;
+    if (!el.hasAttribute('data-bind')) return;
+    const opt = bindings[+el.dataset.bind], { obj, key } = opt;
+    const val = opt.number || opt.range ? Number(el.value) : el.value;
+    if (opt.special) {
+        opt.special(val);
+        return;
+    }
+    if (obj[key] === val) return;
+    remember([
+        sel.mode,
+        sel.cat,
+        sel.key,
+        sel.tab,
+        el.dataset.bind
+    ].join('.'));
+    const old = obj[key];
+    obj[key] = val;
+    if (isWork() && sel.tab === 1) sel.focusImg = Number(key);
+    if (opt.range) el.parentNode.querySelector('output').textContent = val + (opt.unit || '');
+    if (opt.url) {
+        if (!opt.matches) opt.matches = old ? [
+            ...d.sources,
+            ...groups()
+        ].flatMap((x)=>x.links).filter((l)=>l !== obj && l[1] === old) : [];
+        for (const l of opt.matches){
+            l[1] = val;
+            let num = bindings.findIndex((t)=>t.obj === l && t.url);
+            let other = panel.querySelector('[data-bind="' + num + '"]');
+            if (other) other.value = val;
+        }
+        el.setAttribute('aria-invalid', !legal(val));
+    }
+    if (key === 'name' && sel.mode === 'cat') {
+        $('panelTitle').querySelector('span').textContent = val;
+        $('trail').firstElementChild.textContent = val;
+    }
+    if (key === 'name' && isWork()) {
+        for (const s of d.sources)if (s.target === obj.id && s.name === old) s.name = val;
+        for (const a of info().cards)if (a.key === obj.id && a.label === old) a.label = val;
+    }
+    if ((key === 'name' || key === 'role') && [
+        'work',
+        'source'
+    ].includes(sel.mode)) $('trail').lastElementChild.textContent = object().name;
+    if (opt.on) opt.on(val);
+    palette();
+    renderNav();
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(()=>update(false, key), opt.range ? 16 : 95);
+});
+panel.addEventListener('focusout', ()=>lastAction = '');
+$('plus').onclick = ()=>sel.cat === 7 ? addSource() : addWork(sel.cat);
+$('undo').onclick = ()=>rewind(false);
+$('redo').onclick = ()=>rewind(true);
+$('undo').disabled = $('redo').disabled = true;
+$('mask').onclick = (e)=>{
+    if (e.target === $('mask') && !uploading) dismiss();
+};
+$('dismiss').onclick = dismiss;
+$('back').onclick = ()=>goto('home');
+all('[data-screen]', $('mobilebar')).forEach((b)=>b.onclick = ()=>{
+        setScreen(b.dataset.screen);
+        if (screen === 'main') update(true);
+    });
+all('[data-icon]').forEach((b)=>b.insertAdjacentHTML('afterbegin', ico(b.dataset.icon)));
+
+;
+const frame = $('folio');
+let cacheKeys = new Set();
+
+function combine(interactive = false) {
+    const data = previewData(), art = pickAssets(data);
+    if (interactive) cacheKeys = new Set(Object.keys(art));
+    const values = {
+        __PAGE__: enc(data.info.name + ' · ' + data.info.tabTitle),
+        __SUMMARY__: enc(data.info.heading),
+        __DATA__: json(data),
+        __ART__: json(art),
+        '<!--EDIT_HOOK-->': interactive ? '<scr' + 'ipt>' + hook + '</scr' + 'ipt>' : ''
+    };
+    return template.replace(/__PAGE__|__SUMMARY__|__DATA__|__ART__|<!--EDIT_HOOK-->/g, (k)=>values[k]);
+}
+
+function startFrame() {
+    frameReady = false;
+    frame.onload = ()=>{
+        if (typeof frame.contentWindow.applyStudio !== 'function') return;
+        frameReady = true;
+        fit();
+        update(true);
+    };
+    frame.srcdoc = combine(true);
+}
+
+function fit() {
+    const stage = $('stage'), mount = $('mount');
+    if (!stage.clientWidth) return;
+    let compact = innerWidth <= 900, small = compact ? stage.clientWidth < 610 : phone;
+    let inset = inPreview && !phone ? 0 : compact ? 10 : Math.max(15, stage.clientWidth * .029);
+    let w = stage.clientWidth - inset * 2, h = stage.clientHeight - inset * 2;
+    if (small && !compact) {
+        w = Math.min(390, w);
+        h = Math.min(844, h);
+    }
+    const landscape = !small && w / h > 1.2;
+    const baseW = small ? compact ? w : 390 : inPreview || compact ? w : Math.max(w, landscape ? 1150 : 964);
+    const baseH = small ? compact ? h : 844 : inPreview || compact ? h : Math.max(690, Math.min(h / w * baseW, 1080));
+    const ratio = Math.min(w / baseW, h / baseH);
+    frame.style.width = baseW + 'px';
+    frame.style.height = baseH + 'px';
+    frame.style.transform = 'scale(' + ratio + ')';
+    mount.style.width = baseW * ratio + 'px';
+    mount.style.height = baseH * ratio + 'px';
+}
+
+function update(go = false, key = '') {
+    clearTimeout(refreshTimer);
+    fit();
+    if (!frameReady) return;
+    let payload = {};
+    for(const k in assets)if (!cacheKeys.has(k)) {
+        cacheKeys.add(k);
+        payload[k] = assets[k];
+    }
+    frame.contentWindow.applyStudio(previewData(), payload, {
+        ...sel
+    }, go, key, inPreview);
+}
+
+function showPose(v) {
+    if (!frameReady) return;
+    frame.contentWindow.poseStudio(v);
+    if (innerWidth <= 900) setScreen('main');
+}
+
+function setDevice(v) {
+    phone = v;
+    $('desktop').classList.toggle('active', !v);
+    $('phone').classList.toggle('active', v);
+    document.body.classList.toggle('phone', v);
+    fit();
+    update(true);
+}
+
+function watch(v) {
+    inPreview = v;
+    document.body.classList.toggle('watch', v);
+    $('stop').hidden = !v;
+    fit();
+    update(true);
+    if (v) frame.focus();
+    else if (innerWidth <= 900) setScreen('main');
+}
+window.studioPick = (m, c, k, t, f)=>{
+    if (inPreview) return;
+    const preserve = m === sel.mode && c === sel.cat && k === sel.key && t === sel.tab;
+    goto(m, c, k, t, f, preserve);
+    if (f && f.startsWith('cap')) {
+        sel.focusImg = Number(f.slice(3));
+        update(false);
+    }
+};
+window.endStudio = ()=>watch(false);
+$('desktop').onclick = ()=>setDevice(false);
+$('phone').onclick = ()=>setDevice(true);
+$('watch').onclick = ()=>watch(true);
+$('stop').onclick = ()=>watch(false);
+window.addEventListener('resize', fit);
+if (window.ResizeObserver) new ResizeObserver(fit).observe($('stage'));
+
+;
+const defaults = baked.defaults || Object.fromEntries([
+    'font',
+    'headline',
+    'body',
+    'foreground',
+    'bg',
+    'canvas',
+    'blur',
+    'scale',
+    'rotate',
+    'tilt',
+    'angle',
+    'spread',
+    'motion'
+].map((k)=>[
+        k,
+        info()[k]
+    ]));
+
+function editable() {
+    return shell[0] + json({
+        v: 1,
+        data: d,
+        art: pickAssets(d),
+        sel,
+        defaults
+    }) + shell[1];
+}
+
+function download(text, filename) {
+    const file = new Blob([
+        text
+    ], {
+        type: 'text/html;charset=utf-8'
+    }), u = URL.createObjectURL(file), a = document.createElement('a');
+    a.href = u;
+    a.download = filename + '.html';
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u), 60000);
+}
+
+function currentName() {
+    return (info().name.trim() || '个人').replace(/[\/\\?%*:|"<>]/g, '');
+}
+
+function saveDraft() {
+    if (uploading) return toast('请等图片处理完再保存');
+    download(editable(), currentName() + '-作品集-可编辑版');
+    dirty = false;
+    lastAction = '';
+    setStatus('已生成可编辑版');
+    toast('请在下载文件夹确认保存。下次打开新下载的「可编辑版」继续修改。');
+}
+
+function validate() {
+    function missing(mode, i, key, tab, field, hint) {
+        if (inPreview) watch(false);
+        $('q').value = '';
+        goto(mode, i, key, tab, field);
+        toast(hint);
+        return false;
+    }
+    if (info().mail) {
+        const check = document.createElement('input');
+        check.type = 'email';
+        check.value = info().mail;
+        if (!check.validity.valid) return missing('home', 0, '', 0, 'mail', '请填写有效的联系邮箱，或清空邮箱');
+    }
+    for (const [i, c] of cats().entries()){
+        if (!c.name.trim()) return missing('cat', i, '', 1, 'name', '请填写分类标签名称');
+        const mode = i === 7 ? 'source' : 'work';
+        for (const it of i === 7 ? d.sources : c.works){
+            if (!it.name.trim()) return missing(mode, i, it.id, 0, 'name', '有一个标题还没填写');
+            for (const [j, l] of it.links.entries()){
+                const issue = !legal(l[1]) ? 'link' : !l[0].trim() ? 'label' : '';
+                if (issue) return missing(mode, i, it.id, mode === 'work' ? 2 : 1, issue + j, issue === 'link' ? '请补全 https 网址，或移除这条链接' : '请填写链接按钮文字');
+            }
+        }
+    }
+    return true;
+}
+
+function publish() {
+    if (uploading) return toast('请等图片处理完再导出');
+    if (!validate()) return;
+    download(combine(false), currentName() + '-作品集-展示版');
+    toast(dirty ? '已生成展示版。要保留这次修改，请再点「保存可编辑版」。' : '已生成展示版，请到浏览器的下载文件夹查看。');
+}
+$('draft').onclick = saveDraft;
+$('export').onclick = publish;
+$('how').onclick = ()=>dialog('编辑这份作品集', '<p><b>改文字</b><br>点预览里的标题、段落或数字，在右侧输入新内容。也可以在左侧搜索作品名，选择作品后切到「文案」。按回车可在作品说明里换行。</p>' + '<p><b>改封面和个人介绍</b><br>「文件袋封面」可改姓名、邮箱、字体、底色和旋转角度。「关于我」可改简介、头像、袋口露出的图片和精选卡片。</p>' + '<p><b>改作品</b><br>点左侧分类可修改标签、配色、封面图及项目顺序。点作品可换图、改图注和链接，在「排版」里调图文位置。图里的字需在原稿修改，再换图。点「作品索引」下的记录可编辑署名、发布平台及跳转目标。</p>' + '<p><b>看效果</b><br>点「完整预览」即可旋转、展开文件袋、打开大图和链接。点「退出预览」继续编辑。窄屏可在底部切换目录、预览和编辑。</p>' + '<p><b>保存和交付</b><br>点「保存可编辑版」（⌘ / Ctrl + S），在下载文件夹里找到新文件，下次从它继续。点「导出展示版」，生成可与他人分享的独立网页。修改在本机完成，关闭前请确认文件已下载，不会自动覆盖原件。</p>' + '<div class="end"><button id="got" class="primary" onclick="dismiss()">开始编辑</button></div>');
+addEventListener('keydown', (e)=>{
+    if (e.isComposing) return;
+    if (e.key === 'Escape') {
+        if (!$('mask').hidden) dismiss();
+        else if (inPreview) watch(false);
+        return;
+    }
+    if (!e.metaKey && !e.ctrlKey) return;
+    const key = e.key.toLowerCase();
+    if (key === 's') {
+        e.preventDefault();
+        saveDraft();
+        return;
+    }
+    if (e.target.matches('input,textarea,select') || !$('mask').hidden || inPreview) return;
+    if (key === 'z' || key === 'y') {
+        e.preventDefault();
+        rewind(e.shiftKey || key === 'y');
+    }
+});
+addEventListener('beforeunload', (e)=>{
+    if (dirty || uploading) {
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+async function raster(im, limit, q) {
+    const c = document.createElement('canvas'), ctx = c.getContext('2d');
+    const ratio = Math.min(1, limit / Math.max(im.naturalWidth, im.naturalHeight));
+    c.width = Math.max(1, Math.round(im.naturalWidth * ratio));
+    c.height = Math.max(1, Math.round(im.naturalHeight * ratio));
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, 0, 0, c.width, c.height);
+    let uri = c.toDataURL('image/webp', q);
+    if (uri.startsWith('data:image/png') && c.width * c.height > 998400) {
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        uri = c.toDataURL('image/jpeg', q);
+    }
+    if (uri.length < 40 && c.toBlob) {
+        const b = await new Promise((done)=>c.toBlob(done, 'image/png'));
+        if (b) uri = await new Promise((resolve, reject)=>{
+            const r = new FileReader();
+            r.onload = ()=>resolve(r.result);
+            r.onerror = reject;
+            r.readAsDataURL(b);
+        });
+    }
+    c.width = c.height = 1;
+    return uri;
+}
+async function ingest(files, done) {
+    if (uploading || !files.length) return;
+    uploading = 1;
+    dialog('正在添加图片', '<p id="progress">准备中…</p>');
+    $('dismiss').disabled = true;
+    const keys = [];
+    let bad = 0, raw = 0;
+    for (const [i, file] of files.entries()){
+        $('progress').textContent = '正在处理第 ' + (i + 1) + ' / ' + files.length + ' 张图片';
+        try {
+            if (!/\.(png|heic|heif|jpe?g|webp|avif)$/i.test(file.name)) throw Error();
+            const uri = await new Promise((resolve, reject)=>{
+                const r = new FileReader();
+                r.onload = ()=>resolve(r.result);
+                r.onerror = reject;
+                r.readAsDataURL(file);
+            });
+            const im = new Image();
+            await new Promise((resolve, reject)=>{
+                im.onload = resolve;
+                im.onerror = reject;
+                im.src = uri;
+            });
+            const k = id();
+            let main = '', thumb = '';
+            try {
+                main = await raster(im, 2160, .91);
+                thumb = await raster(im, 384, .84);
+            } catch (e) {}
+            if (main.length < 40) {
+                if (!/^data:image\/(?:jpeg|png|webp);base64,/.test(uri)) throw Error();
+                main = uri;
+                thumb = uri;
+                if (/exif|xmp|iTXt|tEXt|zTXt|photoshop/i.test(atob(uri.split(',')[1]))) raw++;
+            }
+            assets[k] = main;
+            assets['t' + k] = thumb.length > 40 ? thumb : main;
+            keys.push(k);
+        } catch (e) {
+            bad++;
+        }
+    }
+    uploading = 0;
+    $('dismiss').disabled = false;
+    dismiss();
+    function finish() {
+        if (keys.length) done(keys);
+        toast(bad ? (keys.length ? '已添加 ' + keys.length + ' 张。' : '') + bad + ' 张未能读取，请换用 JPG 或 PNG 图片。' : '已添加 ' + keys.length + ' 张图片');
+    }
+    if (raw) ask('使用原图？', '当前浏览器无法压缩，有 ' + raw + ' 张图片可能含有拍摄时间、地点等信息。可取消并使用已移除定位的图片，或继续把原图嵌入作品集。', '使用原图', finish);
+    else finish();
+}
+
+function upload(done, multi = false) {
+    if (uploading) return;
+    const p = $('picker');
+    p.multiple = multi;
+    p.value = '';
+    p.onchange = ()=>ingest([
+            ...p.files
+        ], done);
+    p.click();
+}
+
+function allowDrop() {
+    return !inPreview && $('mask').hidden && isWork() && sel.tab === 1;
+}
+document.addEventListener('dragover', (e)=>{
+    if ([
+        ...e.dataTransfer.types
+    ].includes('Files')) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'copy';
+        panel.classList.toggle('dropping', allowDrop());
+    }
+});
+document.addEventListener('dragleave', (e)=>{
+    if (!e.relatedTarget) panel.classList.remove('dropping');
+});
+document.addEventListener('drop', (e)=>{
+    panel.classList.remove('dropping');
+    if (!e.dataTransfer.files.length) return;
+    e.preventDefault();
+    if (!allowDrop()) {
+        toast('先选中作品，再切到「图片」并将图片拖进右侧面板。');
+        return;
+    }
+    const w = object();
+    ingest([
+        ...e.dataTransfer.files
+    ], (keys)=>edit(()=>{
+            w.media.push(...keys);
+            keys.forEach(()=>w.caps.push(''));
+        }));
+});
+expanded.add(sel.cat);
+setScreen('main');
+render(true);
+startFrame();
+
+</script></body></html>

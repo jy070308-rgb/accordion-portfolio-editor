@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__PAGE__</title>
+<meta name="description" content="__SUMMARY__">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40'%3E%3Cpath d='M2 11q0-4 4-4h12l5 5h17q4 0 4 4v14q0 3-4 3H6q-4 0-4-4Z' fill='%23ffc735'/%3E%3Cpath d='M7 17h32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='23' cy='24' r='3.5' fill='%23232323'/%3E%3C/svg%3E">
+<style>
+/*PORTFOLIO_CSS*/
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="folder-mark" viewBox="0 0 48 32">
+  <path fill="currentColor" d="M2 7q0-4 4-4h12l5 5h17q4 0 4 4v14q0 3-4 3H6q-4 0-4-4Z"/>
+  <path d="M7 13h32" stroke="#fff" stroke-width="2"/>
+  <circle cx="23" cy="20" r="3.5" fill="#fff"/>
+</symbol>
+<symbol id="rot" viewBox="0 0 24 24"><path d="M8.4 8.3C3 9.2 1 12 3.5 14.1Q5 15.6 9 16.2M15 16.2C24 15.1 23.5 9.4 15 8.3M12 3v18m3-8 0 3.3 3 1.7"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 9a8 8 0 1 1 .4 7"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.4"/><path d="M16 16l5.5 5.5M6.8 10H13m-3-3v6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="snap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<main id="home">
+ <header class="top"><button class="brand" data-page="0" aria-label="个人介绍"><svg class="folder-mark"><use href="#folder-mark"/></svg><b></b><strong></strong></button><div class="edition"><i></i></div>
+ <div class="right"><a class="mail" href="mailto:"><svg class="ico"><use href="#mail"/></svg><span></span></a><button class="all" data-page="7"><svg class="ico"><use href="#list"/></svg>作品索引</button></div></header>
+ <section id="desk" aria-label="风琴文件袋，可按住拖动旋转">
+  <div id="shadow"></div>
+  <div id="stack">
+   <div class="plane back" id="back"><div class="rearstamp"><svg><use href="#folder-mark"/></svg><b></b><small></small></div></div>
+   <svg id="folds" viewBox="-1000 -800 2000 1600" width="2000" height="1600" xmlns="http://www.w3.org/2000/svg"></svg>
+   <div id="pocket" class="plane"><div class="sheen"></div><div class="snapshade"></div><div class="ticket"><div></div><b>PORTFOLIO</b><span><i></i></span></div><span class="seam"></span></div>
+   <div id="strap" class="plane"><div></div><button id="fastener" aria-label="打开风琴文件袋" aria-expanded="false"><span></span></button></div>
+  </div>
+ </section>
+ <footer><div class="guide"><span class="move"><svg class="ico"><use href="#rot"/></svg>拖动旋转</span><span class="dot"></span><span class="spreadTip">点击内页查看 · Esc 合上</span><button id="action"><svg class="ico"><use href="#snap"/></svg><span>点击按扣展开</span></button><button id="reset"><svg class="ico"><use href="#resetIcon"/></svg>复位</button></div>
+ <nav id="legend" aria-label="按分类浏览"></nav></footer>
+</main>
+<section id="reader" class="overlay" role="dialog" aria-modal="true" aria-label="作品详情" hidden>
+ <div id="paper">
+  <div class="toolbar"><button id="return"><svg class="ico left"><use href="#arrow"/></svg>文件袋</button><div id="current"></div><div class="pager"><button id="prev" aria-label="上一分类"><svg class="ico left"><use href="#arrow"/></svg></button><button id="next" aria-label="下一分类"><svg class="ico"><use href="#arrow"/></svg></button><button id="close" aria-label="合上详情"><svg class="ico"><use href="#x"/></svg></button></div></div>
+  <div id="scroll"><div id="body"></div></div>
+ </div>
+</section>
+<section id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图" hidden>
+ <div id="lightCanvas"></div><div class="lightTop"><strong id="lightName"></strong><span id="lightCount"></span><button id="magnify" aria-label="缩放图片"><svg class="ico"><use href="#zoom"/></svg></button><button id="endZoom" aria-label="关闭大图"><svg class="ico"><use href="#x"/></svg></button></div>
+ <button class="lightArrow" id="lightPrev" aria-label="上一张"><svg class="ico left"><use href="#arrow"/></svg></button><button class="lightArrow" id="lightNext" aria-label="下一张"><svg class="ico"><use href="#arrow"/></svg></button><div id="lightCaption"></div>
+</section>
+<script>window.logErrors=[];window.onerror=function(m,u,l){window.logErrors.push(m+' @ '+l)};</script>
+<script>const DATA=__DATA__, ART=__ART__;</script>
+<script>
+/*PORTFOLIO_JS*/
+</script>
+<!--EDIT_HOOK--></body></html>
